@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>바디시그널 · Body Sign</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+    background: #f5f5f4;
+    margin: 0;
+    padding: 24px 12px;
+    color: #1c1917;
+  }
+  .app {
+    max-width: 400px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    border: 1px solid #e7e5e4;
+    overflow: hidden;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid #f0f0ef;
+  }
+  .header .center { text-align: center; }
+  .header .title { font-size: 14px; font-weight: 600; margin: 0; }
+  .header .date { font-size: 11px; color: #a8a29e; margin: 2px 0 0; }
+  .back-btn { background: none; border: none; font-size: 18px; color: #a8a29e; cursor: pointer; padding: 4px 8px; }
+  .badge { font-size: 11px; padding: 4px 10px; border-radius: 999px; }
+  .tabs { display: flex; border-bottom: 1px solid #f0f0ef; overflow-x: auto; }
+  .tab-btn {
+    flex: 1; padding: 10px 4px; font-size: 12px; font-weight: 500;
+    background: none; border: none; border-bottom: 2px solid transparent;
+    color: #a8a29e; cursor: pointer; white-space: nowrap;
+  }
+  .tab-btn.active { color: #1c1917; border-bottom-color: #1c1917; }
+  .screen { padding: 16px; }
+
+  /* 온보딩 */
+  .onboard-icon {
+    width: 56px; height: 56px; border-radius: 16px; background: #eff6ff;
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;
+    font-size: 26px;
+  }
+  .onboard-title { text-align: center; }
+  .onboard-title h1 { font-size: 18px; margin: 0; }
+  .onboard-title .sub { font-size: 11px; color: #a8a29e; margin: 2px 0; }
+  .onboard-title .tag { font-size: 13px; color: #78716c; margin: 8px 0 20px; }
+  .track-btn {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    padding: 14px; border-radius: 16px; border: 1px solid #f0f0ef;
+    text-align: left; cursor: pointer; margin-bottom: 10px; background: none;
+  }
+  .track-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .track-info p { margin: 0; }
+  .track-info .name { font-size: 14px; font-weight: 600; }
+  .track-info .sub { font-size: 11px; margin-top: 2px; }
+  .hint-box { display: flex; gap: 8px; padding: 10px; background: #fafaf9; border-radius: 12px; font-size: 11px; color: #78716c; align-items: flex-start; }
+
+  /* 체크리스트 */
+  .cat-name { font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+  .item-row {
+    display: flex; align-items: center; gap: 10px; padding: 11px 12px;
+    border-radius: 12px; font-size: 14px; cursor: pointer; margin-bottom: 6px; background: #fafaf9; color: #44403c;
+  }
+  .item-row.checked-item { font-weight: 500; }
+  .checkbox { width: 16px; height: 16px; border-radius: 5px; border: 1.5px solid #d6d3d1; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; color: white; }
+  .custom-input-wrap {
+    display: flex; align-items: center; gap: 8px; padding: 8px 12px;
+    border: 1.5px dashed #e7e5e4; border-radius: 12px; background: #fafaf9; margin-bottom: 16px;
+  }
+  .custom-input-wrap input { border: none; background: transparent; flex: 1; font-size: 13px; outline: none; }
+  .save-btn {
+    width: 100%; padding: 13px; border-radius: 12px; border: none;
+    color: white; font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .save-msg { text-align: center; font-size: 12px; color: #a8a29e; margin-top: 8px; }
+  .crisis-note { padding: 12px; background: #fff1f2; border: 1px solid #ffe4e6; border-radius: 12px; font-size: 12px; color: #be123c; margin-bottom: 16px; line-height: 1.6; }
+
+  /* 통계 */
+  .stat-label { font-size: 12px; font-weight: 600; color: #78716c; margin-bottom: 10px; }
+  .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 12px; }
+  .bar-name { width: 64px; flex-shrink: 0; color: #57534e; }
+  .bar-track { flex: 1; background: #f0f0ef; border-radius: 6px; height: 16px; position: relative; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 6px; }
+  .bar-count { width: 24px; text-align: right; color: #a8a29e; }
+  .pdf-btn {
+    width: 100%; padding: 11px; border-radius: 12px; border: 1px solid #e7e5e4;
+    background: white; font-size: 13px; font-weight: 500; cursor: pointer; margin: 16px 0; color: #44403c;
+  }
+  .history-card { padding: 12px; background: #fafaf9; border-radius: 12px; margin-bottom: 8px; }
+  .history-date { font-size: 11px; font-weight: 600; color: #78716c; margin-bottom: 6px; }
+  .chip { display: inline-block; font-size: 11px; padding: 3px 8px; border-radius: 999px; margin: 2px 4px 2px 0; }
+  .empty { text-align: center; font-size: 13px; color: #d6d3d1; padding: 24px 0; }
+
+  /* 프로필 */
+  .field-label { font-size: 12px; font-weight: 600; color: #78716c; margin-bottom: 10px; }
+  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 20px; }
+  .field-box { padding: 10px; background: #fafaf9; border-radius: 12px; }
+  .field-box .flabel { font-size: 11px; color: #a8a29e; margin-bottom: 4px; }
+  .field-box input { border: none; background: transparent; width: 100%; font-size: 14px; font-weight: 500; outline: none; }
+  .field-box.wide { margin-bottom: 8px; }
+  .field-box.wide input { font-weight: 400; }
+  .field-full { margin-bottom: 20px; }
+  .save-profile-btn { width: 100%; padding: 12px; border-radius: 12px; border: none; background: #1c1917; color: white; font-size: 13px; font-weight: 600; cursor: pointer; margin-bottom: 8px; }
+  .device-row { display: flex; align-items: center; gap: 10px; padding: 10px; background: #fafaf9; border-radius: 12px; margin-bottom: 8px; }
+  .device-icon { width: 34px; height: 34px; border-radius: 8px; background: white; border: 1px solid #e7e5e4; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+  .device-name { font-size: 13px; font-weight: 500; margin: 0; }
+  .device-desc { font-size: 11px; color: #a8a29e; margin: 0; }
+  .device-tag { font-size: 10px; padding: 3px 8px; border-radius: 999px; background: #f0f0ef; color: #a8a29e; margin-left: auto; }
+
+  /* 공유 */
+  .share-card { display: flex; align-items: center; gap: 10px; padding: 12px; background: #fafaf9; border-radius: 12px; margin-bottom: 4px; }
+  .share-avatar { width: 34px; height: 34px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+  .share-name { font-size: 13px; font-weight: 500; margin: 0; }
+  .share-desc { font-size: 11px; color: #a8a29e; margin: 0; }
+  .toggle { width: 38px; height: 22px; border-radius: 999px; position: relative; border: none; cursor: pointer; flex-shrink: 0; }
+  .toggle-knob { width: 18px; height: 18px; border-radius: 999px; background: white; position: absolute; top: 2px; transition: 0.2s; }
+  .share-cats { padding-left: 16px; border-left: 2px solid #f0f0ef; margin: 4px 0 16px 18px; }
+  .share-cat-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px; font-size: 12px; color: #57534e; }
+  .safety-note { display: flex; gap: 8px; padding: 12px; background: #fff1f2; border-radius: 12px; font-size: 11px; color: #be123c; align-items: flex-start; margin-top: 12px; line-height: 1.6; }
+
+  /* 리포트 */
+  .report-section { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid #f0f0ef; }
+  .report-section:last-child { border-bottom: none; }
+  .report-label { font-size: 11px; color: #a8a29e; margin-bottom: 4px; }
+  .report-title { font-size: 15px; font-weight: 600; margin: 0; }
+  .print-btn { display: flex; align-items: center; gap: 4px; font-size: 11px; padding: 6px 12px; border-radius: 999px; border: none; color: white; cursor: pointer; }
+  @media print {
+    body { background: white; padding: 0; }
+    .app { border: none; border-radius: 0; max-width: 100%; }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app" id="app"></div>
+
+<script>
+// ---------------------------------------------------------------------
+// 데이터
+// ---------------------------------------------------------------------
+const TRACKS = {
+  infant: {
+    label: "영유아", sub: "0~7세 · 보호자가 기록", emoji: "👶", color: "#14b8a6", bg: "#e1f5ee",
+    categories: [
+      { name: "수면", items: ["밤에 자주 깬다","밤에 경기(놀람)를 한다","낮잠을 안 자려 한다","잠들기까지 오래 걸린다","코를 곤다"] },
+      { name: "배변·배뇨", items: ["변이 묽다 / 설사를 한다","며칠째 변을 안 본다","소변을 적게 본다","소변 색이 진하다","변 색이 평소와 다르다"] },
+      { name: "식욕·수유", items: ["젖(분유)을 잘 안 먹는다","먹다가 자주 뱉는다","이유식을 거부한다","평소보다 적게 먹는다"] },
+      { name: "피부", items: ["발진이 생겼다","피부가 건조하다","기저귀 발진이 있다","몸에 설명되지 않는 멍이 있다"] },
+      { name: "정서·행동", items: ["평소보다 많이 보챈다","잘 웃지 않는다","안아줘도 잘 안 그친다","평소 좋아하던 것에 흥미를 잃었다","낯가림이 갑자기 심해졌다","눈맞춤을 잘 안 한다"] },
+    ]
+  },
+  teen: {
+    label: "초중고", sub: "초등은 보호자, 중학교부터 본인 기록", emoji: "🎒", color: "#8b5cf6", bg: "#eeedfe",
+    categories: [
+      { name: "소화·복부", items: ["배가 아프다","속이 쓰리다","체한 느낌이다","딸꾹질이 자주 나온다","구역질이 난다"] },
+      { name: "근골격", items: ["등이 아프다","손목이 아프다","무릎이 아프다","목이 뻐근하다","어깨가 결린다"] },
+      { name: "피로·컨디션", items: ["너무 피곤하다","하품이 자주 나온다","집중이 잘 안 된다","자고 일어나도 개운하지 않다"] },
+      { name: "기분·정서", items: ["이유 없이 기분이 가라앉는다","짜증이 자주 난다","의욕이 없다","감정 기복이 심하다"] },
+      { name: "학교·또래관계", items: ["학교 가기 싫다","혼자만 밥을 먹고 싶다","친구들이 갑자기 싫어진다","쉬는 시간에 혼자 있고 싶다"] },
+      { name: "마음 상태", items: ["입맛이 없다","잠을 잘 못 잔다","혼자 감당하기 힘든 날이다"],
+        crisisItem: "혼자 감당하기 힘든 날이다", crisisNote: "혼자 힘드시면 청소년상담복지센터(1388)에서 도움을 받을 수 있어요." },
+    ]
+  },
+  adult: {
+    label: "성인", sub: "본인이 직접 기록", emoji: "🧑", color: "#f97316", bg: "#faece7",
+    categories: [
+      { name: "소화기", items: ["속이 쓰리다","배가 아프다","소화가 안 된다","변비·설사가 있다","딸꾹질이 자주 나온다"] },
+      { name: "근골격", items: ["등이 아프다","손목이 아프다","목·어깨가 결린다","허리가 아프다"] },
+      { name: "피부·모발", items: ["머리카락이 평소보다 많이 빠진다","머리결이 가늘어진(얇아진) 것 같다","머리카락이 푸석푸석해졌다","정수리·이마 라인이 넓어진 것 같다","원형으로 머리카락이 빠지는 부위가 있다","두피가 가렵거나 각질이 많아졌다"] },
+      { name: "피로·수면", items: ["너무 피곤하다","잠을 잘 못 잔다","자고 일어나도 개운하지 않다","낮에 졸음이 쏟아진다"] },
+      { name: "기분·정서", items: ["이유 없이 기분이 가라앉는다","매사에 의욕이 없다","짜증·예민함이 늘었다","눈물이 잦아졌다"] },
+      { name: "불안·스트레스", items: ["걱정이 머리에서 떠나지 않는다","심장이 두근거리고 불안하다","잠들기 전 생각이 많아진다"] },
+      { name: "마음 상태", items: ["출근·업무가 유독 버겁게 느껴진다","혼자 있고 싶은 날이 잦다","삶이 무의미하게 느껴지는 날이다"],
+        crisisItem: "삶이 무의미하게 느껴지는 날이다", crisisNote: "정신건강 위기상담전화(1577-0199)나 자살예방상담전화(1393)에서 도움을 받을 수 있어요." },
+    ]
+  }
+};
+const FAMILY_MEMBERS = [
+  { id: "spouse", label: "배우자와 공유", emoji: "🧑", color: "#8b5cf6" },
+  { id: "parent", label: "부모님과 공유", emoji: "🧑", color: "#f97316" },
+];
+
+// ---------------------------------------------------------------------
+// 상태 (localStorage에 저장 — 이 컴퓨터, 이 브라우저에만 저장됨)
+// ---------------------------------------------------------------------
+let state = { screen: "onboarding", trackId: null, checked: {}, customText: {}, crisisNote: null, saveMsg: "", profileMsg: "" };
+
+function todayStr() { return new Date().toISOString().slice(0,10); }
+function formatDate(str) { const d = new Date(str+"T00:00:00"); return `${d.getMonth()+1}월 ${d.getDate()}일`; }
+function storeKey(kind) { return `bodysign_${kind}_${state.trackId}`; }
+function loadJSON(key, fallback) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch(e) { return fallback; } }
+function saveJSON(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch(e) {} }
+
+function getEntries() { return loadJSON(storeKey("entries"), []); }
+function getProfile() { return loadJSON(storeKey("profile"), {height:"",weight:"",allergies:"",medications:"",conditions:""}); }
+function getSharing() {
+  const s = loadJSON(storeKey("sharing"), null);
+  if (s) return s;
+  const init = {}; FAMILY_MEMBERS.forEach(m => init[m.id] = {enabled:false, cats:{}});
+  return init;
+}
+
+function selectTrack(id) {
+  state.trackId = id; state.screen = "checklist"; state.saveMsg = ""; state.crisisNote = null;
+  const entries = getEntries();
+  const today = entries.find(e => e.date === todayStr());
+  state.checked = today ? today.checked : {};
+  state.customText = today ? today.customText : {};
+  render();
+}
+
+function toggleItem(catName, item, isCrisis, note) {
+  const key = catName + "::" + item;
+  state.checked[key] = !state.checked[key];
+  if (isCrisis && state.checked[key]) state.crisisNote = note;
+  render();
+}
+
+function updateCustom(catName, val) { state.customText[catName] = val; }
+
+function saveEntry() {
+  const entries = getEntries().filter(e => e.date !== todayStr());
+  entries.unshift({ date: todayStr(), checked: {...state.checked}, customText: {...state.customText} });
+  entries.sort((a,b) => a.date < b.date ? 1 : -1);
+  saveJSON(storeKey("entries"), entries);
+  state.saveMsg = "오늘 기록이 저장됐어요.";
+  render();
+  setTimeout(() => { state.saveMsg = ""; render(); }, 2500);
+}
+
+function saveProfileFields() {
+  const p = {
+    height: document.getElementById("f-height").value,
+    weight: document.getElementById("f-weight").value,
+    allergies: document.getElementById("f-allergies").value,
+    medications: document.getElementById("f-medications").value,
+    conditions: document.getElementById("f-conditions").value,
+  };
+  saveJSON(storeKey("profile"), p);
+  state.profileMsg = "프로필이 저장됐어요.";
+  render();
+  setTimeout(() => { state.profileMsg = ""; render(); }, 2000);
+}
+
+function toggleSharingEnabled(memberId) {
+  const s = getSharing();
+  s[memberId] = s[memberId] || {enabled:false, cats:{}};
+  s[memberId].enabled = !s[memberId].enabled;
+  saveJSON(storeKey("sharing"), s);
+  render();
+}
+function toggleSharingCat(memberId, catName) {
+  const s = getSharing();
+  s[memberId] = s[memberId] || {enabled:false, cats:{}};
+  s[memberId].cats[catName] = !s[memberId].cats[catName];
+  saveJSON(storeKey("sharing"), s);
+  render();
+}
+
+function setScreen(scr) { state.screen = scr; render(); }
+function goHome() { state.screen = "onboarding"; state.trackId = null; render(); }
+
+// ---------------------------------------------------------------------
+// 렌더링
+// ---------------------------------------------------------------------
+function render() {
+  const app = document.getElementById("app");
+  if (state.screen === "onboarding") { app.innerHTML = renderOnboarding(); attachOnboardEvents(); return; }
+
+  const track = TRACKS[state.trackId];
+  if (state.screen === "report") { app.innerHTML = renderReport(track); attachCommonEvents(); return; }
+
+  app.innerHTML = renderHeader(track) + renderTabs() + renderScreenBody(track);
+  attachCommonEvents();
+}
+
+function renderOnboarding() {
+  let html = `
+    <div class="screen">
+      <div class="onboard-title">
+        <div class="onboard-icon">✨</div>
+        <h1>바디시그널</h1>
+        <p class="sub">Body Sign</p>
+        <p class="tag">몸이 보내는 사소한 신호를 놓치지 마세요</p>
+      </div>`;
+  Object.entries(TRACKS).forEach(([id, t]) => {
+    html += `
+      <button class="track-btn" data-track="${id}" style="background:${t.bg}">
+        <div class="track-icon" style="background:white;">${t.emoji}</div>
+        <div class="track-info">
+          <p class="name" style="color:${t.color}">${t.label}</p>
+          <p class="sub" style="color:${t.color}; opacity:0.75;">${t.sub}</p>
+        </div>
+      </button>`;
+  });
+  html += `
+      <div class="hint-box">👨‍👩‍👧 <span>한 계정에 자녀 여러 명을 추가할 수 있어요. 자녀가 자라면 기록이 자동으로 이어져요.</span></div>
+    </div>`;
+  return html;
+}
+function attachOnboardEvents() {
+  document.querySelectorAll(".track-btn").forEach(btn => {
+    btn.addEventListener("click", () => selectTrack(btn.dataset.track));
+  });
+}
+
+function renderHeader(track) {
+  return `
+    <div class="header no-print">
+      <button class="back-btn" id="btn-back">‹</button>
+      <div class="center">
+        <p class="title">바디시그널 · ${track.label}</p>
+        <p class="date">${formatDate(todayStr())}</p>
+      </div>
+      <span class="badge" style="background:${track.bg}; color:${track.color};">${track.label}</span>
+    </div>`;
+}
+function renderTabs() {
+  const tabs = [["checklist","오늘"],["history","통계"],["profile","프로필"],["sharing","공유"]];
+  return `<div class="tabs no-print">` + tabs.map(([id,label]) =>
+    `<button class="tab-btn ${state.screen===id?'active':''}" data-tab="${id}">${label}</button>`
+  ).join("") + `</div>`;
+}
+
+function renderScreenBody(track) {
+  if (state.screen === "checklist") return renderChecklist(track);
+  if (state.screen === "history") return renderHistory(track);
+  if (state.screen === "profile") return renderProfile();
+  if (state.screen === "sharing") return renderSharing(track);
+  return "";
+}
+
+function renderChecklist(track) {
+  let html = `<div class="screen">`;
+  if (state.crisisNote) html += `<div class="crisis-note">${state.crisisNote}</div>`;
+  track.categories.forEach(cat => {
+    html += `<div><p class="cat-name" style="color:${track.color}">${cat.name}</p>`;
+    cat.items.forEach(item => {
+      const key = cat.name + "::" + item;
+      const isChecked = !!state.checked[key];
+      const isCrisis = cat.crisisItem === item;
+      html += `
+        <label class="item-row ${isChecked ? 'checked-item' : ''}" style="${isChecked ? `background:${track.bg}; color:${track.color};` : ''}"
+          data-cat="${cat.name}" data-item="${item}" data-crisis="${isCrisis}" data-note="${cat.crisisNote||''}">
+          <span class="checkbox" style="${isChecked ? `background:${track.color}; border-color:transparent;` : ''}">${isChecked ? '✓' : ''}</span>
+          ${item}
+        </label>`;
+    });
+    html += `
+      <div class="custom-input-wrap">
+        <span>＋</span>
+        <input type="text" placeholder="여기에 없는 증상이 있나요?" data-custom="${cat.name}" value="${(state.customText[cat.name]||'').replace(/"/g,'&quot;')}">
+      </div>
+    </div>`;
+  });
+  const checkedCount = Object.values(state.checked).filter(Boolean).length;
+  html += `
+    <button class="save-btn" id="btn-save" style="background:${track.color}">오늘 기록 저장 ${checkedCount>0 ? `(${checkedCount})` : ''}</button>
+    ${state.saveMsg ? `<p class="save-msg">${state.saveMsg}</p>` : ''}
+  </div>`;
+  return html;
+}
+
+function renderHistory(track) {
+  const entries = getEntries();
+  const counts = {}; track.categories.forEach(c => counts[c.name] = 0);
+  entries.forEach(e => Object.entries(e.checked||{}).forEach(([k,v]) => { if (v) { const cat = k.split("::")[0]; if (counts[cat]!==undefined) counts[cat]++; } }));
+  const maxCount = Math.max(1, ...Object.values(counts));
+
+  let html = `<div class="screen">
+    <p class="stat-label">카테고리별 누적 체크 횟수</p>`;
+  if (entries.length === 0) {
+    html += `<p class="empty">아직 기록이 없어요.</p>`;
+  } else {
+    Object.entries(counts).forEach(([name, count]) => {
+      const pct = Math.round((count / maxCount) * 100);
+      html += `
+        <div class="bar-row">
+          <span class="bar-name">${name}</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${track.color};"></div></div>
+          <span class="bar-count">${count}</span>
+        </div>`;
+    });
+  }
+  html += `<button class="pdf-btn" id="btn-report">📄 진료 보조 자료(PDF) 만들기</button>`;
+  html += `<p class="stat-label">최근 기록</p>`;
+  entries.slice(0,10).forEach(e => {
+    const items = Object.entries(e.checked||{}).filter(([,v])=>v).map(([k])=>k.split("::")[1]);
+    html += `<div class="history-card"><p class="history-date">📅 ${formatDate(e.date)}</p>`;
+    if (items.length===0) html += `<p style="font-size:11px;color:#d6d3d1;margin:0;">체크된 항목 없음</p>`;
+    else items.forEach(it => html += `<span class="chip" style="background:${track.bg}; color:${track.color};">${it}</span>`);
+    html += `</div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+function renderProfile() {
+  const p = getProfile();
+  let html = `<div class="screen">
+    <p class="field-label">기본 신체 정보</p>
+    <div class="field-grid">
+      <div class="field-box"><p class="flabel">📏 키 (cm)</p><input type="number" id="f-height" placeholder="예: 165" value="${p.height||''}"></div>
+      <div class="field-box"><p class="flabel">⚖️ 몸무게 (kg)</p><input type="number" id="f-weight" placeholder="예: 58" value="${p.weight||''}"></div>
+    </div>
+    <p class="field-label">기초 의료 정보</p>
+    <div class="field-box wide"><p class="flabel">⚠️ 알레르기</p><input type="text" id="f-allergies" placeholder="예: 땅콩, 페니실린" value="${(p.allergies||'').replace(/"/g,'&quot;')}"></div>
+    <div class="field-box wide"><p class="flabel">💊 복용 중인 약</p><input type="text" id="f-medications" placeholder="예: 천식 흡입기" value="${(p.medications||'').replace(/"/g,'&quot;')}"></div>
+    <div class="field-box field-full"><p class="flabel">❤️ 지병·과거 진단 이력</p><input type="text" id="f-conditions" placeholder="예: 아토피, 비염" value="${(p.conditions||'').replace(/"/g,'&quot;')}"></div>
+    <button class="save-profile-btn" id="btn-save-profile">💾 프로필 저장</button>
+    ${state.profileMsg ? `<p class="save-msg">${state.profileMsg}</p>` : ''}
+  </div>`;
+  return html;
+}
+
+function renderSharing(track) {
+  const sharing = getSharing();
+  let html = `<div class="screen">
+    <p style="font-size:14px; font-weight:600; margin:0 0 4px;">공유 설정</p>
+    <p style="font-size:11px; color:#a8a29e; margin:0 0 16px;">기본값은 비공개예요. 원하는 항목만 선택해서 공유하세요.</p>`;
+  FAMILY_MEMBERS.forEach(m => {
+    const st = sharing[m.id] || {enabled:false, cats:{}};
+    html += `
+      <div class="share-card">
+        <div class="share-avatar" style="background:${m.color}22;">${m.emoji}</div>
+        <div style="flex:1;"><p class="share-name">${m.label}</p><p class="share-desc">${st.enabled ? '선택한 카테고리만 볼 수 있어요' : '비공개'}</p></div>
+        <button class="toggle" data-member="${m.id}" style="background:${st.enabled ? track.color : '#e7e5e4'};">
+          <span class="toggle-knob" style="${st.enabled ? 'right:2px;' : 'left:2px;'}"></span>
+        </button>
+      </div>`;
+    if (st.enabled) {
+      html += `<div class="share-cats">`;
+      track.categories.forEach(cat => {
+        html += `<label class="share-cat-row">${cat.name}<input type="checkbox" data-member-cat="${m.id}|${cat.name}" ${st.cats[cat.name]?'checked':''}></label>`;
+      });
+      html += `</div>`;
+    }
+  });
+  html += `
+    <div class="safety-note">🛡️ <span>안전을 위해 '마음 상태' 카테고리의 위기 신호 항목만은 공유 설정과 무관하게 보호자에게 최소한의 알림이 가요. 구체적인 기록 내용은 공유되지 않아요.</span></div>
+  </div>`;
+  return html;
+}
+
+function renderReport(track) {
+  const entries = getEntries();
+  const profile = getProfile();
+  const counts = {}; track.categories.forEach(c => counts[c.name]=0);
+  let total = 0;
+  entries.forEach(e => Object.entries(e.checked||{}).forEach(([k,v]) => { if(v){ total++; const cat=k.split("::")[0]; if(counts[cat]!==undefined) counts[cat]++; } }));
+
+  let html = `
+    <div class="header no-print">
+      <button class="back-btn" id="btn-back-report">‹</button>
+      <p class="title">진료 보조 자료</p>
+      <button class="print-btn" id="btn-print" style="background:${track.color}">🖨️ 인쇄/PDF</button>
+    </div>
+    <div class="screen">
+      <div class="report-section">
+        <p class="report-label">바디시그널 · ${track.label} 트랙</p>
+        <p class="report-title">건강 기록 요약</p>
+        <p class="report-label" style="margin-top:4px;">발급일: ${formatDate(todayStr())}</p>
+      </div>
+      <div class="report-section">
+        <p class="field-label">기본 정보</p>
+        <p style="font-size:12px; margin:2px 0;">키: ${profile.height ? profile.height+'cm' : '미기입'}</p>
+        <p style="font-size:12px; margin:2px 0;">몸무게: ${profile.weight ? profile.weight+'kg' : '미기입'}</p>
+      </div>
+      <div class="report-section">
+        <p class="field-label">기초 의료 정보</p>
+        <p style="font-size:12px; margin:2px 0;">알레르기: ${profile.allergies || '없음'}</p>
+        <p style="font-size:12px; margin:2px 0;">복용 중인 약: ${profile.medications || '없음'}</p>
+        <p style="font-size:12px; margin:2px 0;">지병·과거 진단: ${profile.conditions || '없음'}</p>
+      </div>
+      <div class="report-section">
+        <p class="field-label">최근 ${entries.length}일간 기록 요약 (총 ${total}회 체크)</p>`;
+  Object.entries(counts).filter(([,c])=>c>0).forEach(([name,count]) => {
+    html += `<div style="display:flex; justify-content:space-between; font-size:12px; margin:3px 0;"><span>${name}</span><span style="color:#a8a29e;">${count}회</span></div>`;
+  });
+  if (Object.values(counts).every(c=>c===0)) html += `<p style="font-size:12px; color:#d6d3d1;">기록된 항목이 없어요.</p>`;
+  html += `</div><div class="report-section">
+        <p class="field-label">최근 기록 일지</p>`;
+  entries.slice(0,5).forEach(e => {
+    const items = Object.entries(e.checked||{}).filter(([,v])=>v).map(([k])=>k.split("::")[1]);
+    if (items.length===0) return;
+    html += `<p style="font-size:11px; color:#a8a29e; margin:6px 0 2px;">${formatDate(e.date)}</p><p style="font-size:12px; margin:0 0 6px;">${items.join(", ")}</p>`;
+  });
+  html += `</div>
+      <p style="font-size:10px; color:#d6d3d1; line-height:1.6;">본 자료는 사용자가 직접 기록한 자기보고 데이터이며, 의학적 진단을 대체하지 않습니다. 참고용 진료 보조 자료로만 활용해주세요.</p>
+    </div>`;
+  return html;
+}
+
+// ---------------------------------------------------------------------
+// 이벤트 연결
+// ---------------------------------------------------------------------
+function attachCommonEvents() {
+  const back = document.getElementById("btn-back"); if (back) back.addEventListener("click", goHome);
+  const backReport = document.getElementById("btn-back-report"); if (backReport) backReport.addEventListener("click", () => setScreen("history"));
+  const print = document.getElementById("btn-print"); if (print) print.addEventListener("click", () => window.print());
+
+  document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => setScreen(btn.dataset.tab)));
+
+  document.querySelectorAll(".item-row").forEach(row => {
+    row.addEventListener("click", () => toggleItem(row.dataset.cat, row.dataset.item, row.dataset.crisis === "true", row.dataset.note));
+  });
+  document.querySelectorAll("[data-custom]").forEach(input => {
+    input.addEventListener("input", () => updateCustom(input.dataset.custom, input.value));
+  });
+  const saveBtn = document.getElementById("btn-save"); if (saveBtn) saveBtn.addEventListener("click", saveEntry);
+
+  const saveProfileBtn = document.getElementById("btn-save-profile"); if (saveProfileBtn) saveProfileBtn.addEventListener("click", saveProfileFields);
+
+  const reportBtn = document.getElementById("btn-report"); if (reportBtn) reportBtn.addEventListener("click", () => setScreen("report"));
+
+  document.querySelectorAll(".toggle").forEach(t => t.addEventListener("click", () => toggleSharingEnabled(t.dataset.member)));
+  document.querySelectorAll("[data-member-cat]").forEach(cb => {
+    cb.addEventListener("change", () => { const [mid, cat] = cb.dataset.memberCat.split("|"); toggleSharingCat(mid, cat); });
+  });
+}
+
+render();
+</script>
+</body>
+</html>
