@@ -230,6 +230,11 @@ const FAMILY_MEMBERS = [
   { id: "spouse", label: "배우자와 공유", emoji: "🧑", color: "#8b5cf6" },
   { id: "parent", label: "부모님과 공유", emoji: "🧑", color: "#f97316" },
 ];
+const CHILD_MEMBER = { id: "child", label: "자녀와 공유", emoji: "🧑", color: "#14b8a6" };
+function getFamilyMembers(trackId) {
+  // 자녀 공유는 성인 트랙에서만 의미가 있음 (장성한 자녀가 부모의 건강을 챙겨보는 방향)
+  return trackId === "adult" ? [...FAMILY_MEMBERS, CHILD_MEMBER] : FAMILY_MEMBERS;
+}
 const CAT_PALETTE = ["#f97316","#8b5cf6","#f43f5e","#14b8a6","#eab308","#3b82f6","#ec4899"];
 function catColor(track, catName) {
   const idx = track.categories.findIndex(c => c.name === catName);
@@ -256,7 +261,7 @@ function getProfile() { return loadJSON(storeKey("profile"), {height:"",weight:"
 function getSharing() {
   const s = loadJSON(storeKey("sharing"), null);
   if (s) return s;
-  const init = {}; FAMILY_MEMBERS.forEach(m => init[m.id] = {enabled:false, cats:{}});
+  const init = {}; getFamilyMembers(state.trackId).forEach(m => init[m.id] = {enabled:false, cats:{}});
   return init;
 }
 function getEvents() { return loadJSON(storeKey("events"), []); }
@@ -635,10 +640,11 @@ function renderProfile() {
 
 function renderSharing(track) {
   const sharing = getSharing();
+  const members = getFamilyMembers(state.trackId);
   let html = `<div class="screen">
     <p style="font-size:14px; font-weight:600; margin:0 0 4px;">공유 설정</p>
     <p style="font-size:11px; color:#a8a29e; margin:0 0 16px;">기본값은 비공개예요. 원하는 항목만 선택해서 공유하세요.</p>`;
-  FAMILY_MEMBERS.forEach(m => {
+  members.forEach(m => {
     const st = sharing[m.id] || {enabled:false, cats:{}};
     html += `
       <div class="share-card">
