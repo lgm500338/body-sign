@@ -250,6 +250,14 @@
   .backup-box textarea { width: 100%; min-height: 70px; border: 1px solid #d6d3d1; border-radius: 10px; padding: 8px; font-size: 11px; font-family: monospace; resize: vertical; margin-bottom: 8px; }
   .bk-msg { font-size: 11px; color: #166534; margin: 4px 0 8px; line-height: 1.5; }
   .bk-msg.err { color: #be123c; }
+  /* 증상별 요약 */
+  .sum-row { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px dashed #f0f0ef; break-inside: avoid; }
+  .sum-bar { width: 4px; align-self: stretch; border-radius: 2px; flex-shrink: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sum-main { flex: 1; min-width: 0; }
+  .sum-name { font-size: 13px; font-weight: 600; margin: 0; }
+  .sum-cat { font-size: 10px; font-weight: 400; color: #a8a29e; margin-left: 4px; }
+  .sum-sub { font-size: 11px; color: #78716c; margin: 2px 0 0; }
+  .sum-count { font-size: 13px; font-weight: 700; color: #44403c; flex-shrink: 0; }
   @media print {
     body { background: white; padding: 0; }
     .app { border: none; border-radius: 0; max-width: 100%; }
@@ -1074,6 +1082,74 @@ function renderSharing(track) {
   return html;
 }
 
+// 10/4 같은 짧은 날짜 (올해가 아니면 연도 표시)
+function shortDate(str, withWeekday) {
+  const d = new Date(str + "T00:00:00");
+  const y = d.getFullYear() !== new Date().getFullYear() ? `${String(d.getFullYear()).slice(2)}.` : "";
+  const w = withWeekday ? ` (${["일","월","화","수","목","금","토"][d.getDay()]})` : "";
+  return `${y}${d.getMonth()+1}/${d.getDate()}${w}`;
+}
+
+// 진료 자료용 증상별 요약
+function renderSymptomSummary(track, entries, range) {
+  const asc = [...entries].sort((a,b) => a.date < b.date ? -1 : 1);
+  const map = {};
+  const add = (id, cat, label, date, lv) => {
+    const m = map[id] || (map[id] = { cat, label, dates: [], levels: [] });
+    m.dates.push(date); if (lv) m.levels.push(lv);
+  };
+  const bps = [];
+  asc.forEach(e => {
+    Object.entries(e.checked||{}).forEach(([k,v]) => { if (v) { const [cat, item] = k.split("::"); add(k, cat, item, e.date, levelOf(e, k)); } });
+    Object.entries(e.customText||{}).forEach(([cat,t]) => { if (t && t.trim()) add("custom::" + cat + "::" + t.trim(), cat, t.trim(), e.date, null); });
+    if (e.bp && e.bp.sys && e.bp.dia) bps.push({ date: e.date, sys: +e.bp.sys, dia: +e.bp.dia });
+  });
+  const list = Object.values(map).sort((a,b) => b.dates.length - a.dates.length || (a.dates[a.dates.length-1] < b.dates[b.dates.length-1] ? 1 : -1));
+  const days = entries.length;
+  let html = `<div class="report-section">
+    <p class="field-label">증상별 요약 <span style="font-weight:400; color:#a8a29e;">(${range && range.start ? "선택 기간" : "전체 기간"} · 기록한 날 ${days}일)</span></p>`;
+  if (!list.length && !bps.length) {
+    html += `<p style="font-size:12px; color:#d6d3d1;">기록된 증상이 없어요.</p></div>`;
+    return html;
+  }
+  list.forEach(m => {
+    const first = m.dates[0], last = m.dates[m.dates.length-1];
+    const period = first === last ? shortDate(first) : `${shortDate(first)} ~ ${shortDate(last)}`;
+    let trend = "";
+    if (m.levels.length) {
+      const f = m.levels[0], l = m.levels[m.levels.length-1], mx = Math.max(...m.levels);
+      trend = f === l ? `강도 ${LEVELS[l]}` : `강도 ${LEVELS[f]} → ${LEVELS[l]}${l > f ? ' ↑' : ' ↓'}`;
+      if (mx > Math.max(f, l)) trend += ` (최고 ${LEVELS[mx]})`;
+    }
+    html += `
+      <div class="sum-row">
+        <span class="sum-bar" style="background:${catColor(track, m.cat)};"></span>
+        <div class="sum-main">
+          <p class="sum-name">${esc(m.label)} <span class="sum-cat">${esc(m.cat)}</span></p>
+          <p class="sum-sub">${period}${trend ? ` · ${trend}` : ''}</p>
+        </div>
+        <span class="sum-count">${m.dates.length}일</span>
+      </div>`;
+  });
+  if (bps.length) {
+    const avg = k => Math.round(bps.reduce((t,b) => t + b[k], 0) / bps.length);
+    const hi = bps.reduce((a,b) => b.sys > a.sys ? b : a);
+    const lo = bps.reduce((a,b) => b.sys < a.sys ? b : a);
+    const over = bps.filter(b => b.sys >= 140 || b.dia >= 90).length;
+    html += `
+      <div class="sum-row">
+        <span class="sum-bar" style="background:#e11d48;"></span>
+        <div class="sum-main">
+          <p class="sum-name">혈압 <span class="sum-cat">평균 ${avg("sys")}/${avg("dia")} mmHg</span></p>
+          <p class="sum-sub">최고 ${hi.sys}/${hi.dia} (${shortDate(hi.date)}) · 최저 ${lo.sys}/${lo.dia} (${shortDate(lo.date)})${over ? ` · 140/90 이상 ${over}회` : ''}</p>
+        </div>
+        <span class="sum-count">${bps.length}회</span>
+      </div>`;
+  }
+  html += `</div>`;
+  return html;
+}
+
 function renderReport(track) {
   let entries = getEntries();
   const range = state.reportRange;
@@ -1110,23 +1186,24 @@ function renderReport(track) {
         <p style="font-size:12px; margin:2px 0 4px;">지병·과거 진단:${(profile.conditionList||[]).filter(c=>c.name).length ? '' : ' 없음'}</p>
         ${(profile.conditionList||[]).filter(c=>c.name).map(c => `<p style="font-size:12px; margin:2px 0 2px 8px;">• <b>${esc(c.name)}</b>${c.when ? ` · ${esc(c.when)}` : ''}${c.status ? ` · ${esc(c.status)}` : ''}${c.memo ? ` <span style="color:#a8a29e;">(${esc(c.memo)})</span>` : ''}</p>`).join('')}
       </div>
+      ${renderSymptomSummary(track, entries, range)}
       <div class="report-section">
-        <p class="field-label">${range && range.start ? "선택 기간" : "전체 기간"} 기록 요약 (기록한 날 ${entries.length}일 · 총 ${total}회 체크)</p>`;
-  Object.entries(counts).filter(([,c])=>c>0).forEach(([name,count]) => {
-    html += `<div style="display:flex; justify-content:space-between; font-size:12px; margin:3px 0;"><span>${name}</span><span style="color:#a8a29e;">${count}회</span></div>`;
-  });
-  if (Object.values(counts).every(c=>c===0)) html += `<p style="font-size:12px; color:#d6d3d1;">기록된 항목이 없어요.</p>`;
-  html += `</div><div class="report-section">
         <p class="field-label">기록 일지</p>`;
-  const allEvents = getEvents();
-  entries.forEach(e => {
-    const rec = dayRecord(track, e, allEvents.filter(ev => ev.date === e.date));
+  const allEvents = getEvents().filter(ev => !(range && range.start) || (ev.date >= range.start && ev.date <= range.end));
+  const entryByDate = {}; entries.forEach(e => entryByDate[e.date] = e);
+  const logDates = [...new Set([...entries.map(e => e.date), ...allEvents.map(ev => ev.date)])].sort().reverse();
+  let logCount = 0;
+  logDates.forEach(date => {
+    const rec = dayRecord(track, entryByDate[date], allEvents.filter(ev => ev.date === date));
     const parts = [];
     if (rec.bp) parts.push(`혈압 ${esc(rec.bp.sys)}/${esc(rec.bp.dia)}`);
     rec.symptoms.forEach(s => parts.push(esc(s.item) + (s.level ? `(${LEVELS[s.level]})` : "")));
+    rec.events.forEach(ev => parts.push(`🏷️ ${esc(ev.label)}`));
     if (!parts.length) return;
-    html += `<p style="font-size:11px; color:#a8a29e; margin:6px 0 2px;">${formatDate(e.date)}${rec.events.length ? ` · 🏷️ ${rec.events.map(ev=>esc(ev.label)).join(", ")}` : ''}</p><p style="font-size:12px; margin:0 0 6px;">${parts.join(", ")}</p>`;
+    logCount++;
+    html += `<p style="font-size:11px; color:#a8a29e; margin:6px 0 2px;">${shortDate(date, true)}</p><p style="font-size:12px; margin:0 0 6px;">${parts.join(", ")}</p>`;
   });
+  if (!logCount) html += `<p style="font-size:12px; color:#a8a29e; line-height:1.6;">기록이 없어요.<br><span class="no-print" style="font-size:11px;">※ 기록은 기록한 브라우저 안에만 저장돼요. 다른 앱(카톡·토스·다른 인터넷 앱)에서 기록하셨다면 그 앱에서 열어 확인하거나, 프로필 → 백업으로 옮겨주세요.</span></p>`;
   html += `</div>
       <p style="font-size:10px; color:#d6d3d1; line-height:1.6;">본 자료는 사용자가 직접 기록한 자기보고 데이터이며, 의학적 진단을 대체하지 않습니다. 참고용 진료 보조 자료로만 활용해주세요.</p>
     </div>`;
