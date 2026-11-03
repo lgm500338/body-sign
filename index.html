@@ -215,6 +215,41 @@
   .map-pick button { font-size: 10px; padding: 3px 8px; border-radius: 999px; border: 1px solid #bbf7d0; background: white; color: #4d7c0f; cursor: pointer; }
   .map-pick button.on { background: #166534; color: white; border-color: #166534; }
 
+  /* 날짜 이동 */
+  .date-nav { display: flex; align-items: center; justify-content: space-between; padding: 8px; background: #fafaf9; border-radius: 12px; margin-bottom: 12px; }
+  .date-nav > button { width: 36px; height: 36px; border-radius: 10px; border: 1px solid #e7e5e4; background: white; font-size: 18px; color: #57534e; cursor: pointer; }
+  .date-nav > button:disabled { opacity: 0.3; cursor: default; }
+  .date-nav-center { text-align: center; }
+  .dn-date { font-size: 14px; font-weight: 700; margin: 0; }
+  .dn-today { font-size: 10px; padding: 2px 6px; border-radius: 999px; background: #1c1917; color: white; vertical-align: 2px; }
+  .dn-sub { font-size: 10px; color: #a8a29e; margin: 2px 0 0; }
+  .dn-back { font-size: 11px; color: #2563eb; background: none; border: none; cursor: pointer; padding: 2px 0 0; text-decoration: underline; }
+  .past-note { font-size: 12px; padding: 10px 12px; background: #eff6ff; color: #1d4ed8; border-radius: 12px; margin-bottom: 16px; }
+  /* 증상 강도 */
+  .item-wrap { border-radius: 12px; margin-bottom: 6px; }
+  .item-wrap .item-row { margin-bottom: 0; }
+  .item-wrap:not(.on) { margin-bottom: 6px; }
+  .level-row { display: flex; align-items: center; gap: 6px; padding: 0 12px 10px 38px; font-size: 11px; color: #78716c; }
+  .level-btn { padding: 4px 14px; border-radius: 999px; border: 1px solid #d6d3d1; background: white; font-size: 12px; color: #57534e; cursor: pointer; }
+  .level-btn.on { color: white; font-weight: 700; }
+  /* 병원 가볼까요 */
+  .nudge { position: relative; padding: 14px; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 14px; margin-bottom: 16px; }
+  .nudge-x { position: absolute; top: 8px; right: 6px; }
+  .nudge-title { font-size: 14px; font-weight: 700; color: #9a3412; margin: 0 0 8px; }
+  .nudge-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: #7c2d12; padding: 6px 0; border-top: 1px dashed #fed7aa; }
+  .nudge-row .dept-btn { flex-shrink: 0; background: #ea580c; }
+  .nudge-foot { font-size: 10px; color: #c2410c; margin: 6px 0 0; }
+  /* 백업 */
+  .backup-box { margin-top: 24px; padding: 14px; background: #f5f5f4; border-radius: 14px; }
+  .backup-box .bk-title { font-size: 13px; font-weight: 700; margin: 0 0 2px; }
+  .backup-box .bk-sub { font-size: 11px; color: #78716c; margin: 0 0 10px; line-height: 1.5; }
+  .bk-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+  .bk-btn { padding: 10px 6px; border-radius: 10px; border: 1px solid #d6d3d1; background: white; font-size: 12px; font-weight: 600; color: #292524; cursor: pointer; text-align: center; }
+  .bk-btn.dark { background: #1c1917; color: white; border-color: #1c1917; }
+  .bk-btn.warn { background: #e11d48; color: white; border-color: #e11d48; }
+  .backup-box textarea { width: 100%; min-height: 70px; border: 1px solid #d6d3d1; border-radius: 10px; padding: 8px; font-size: 11px; font-family: monospace; resize: vertical; margin-bottom: 8px; }
+  .bk-msg { font-size: 11px; color: #166534; margin: 4px 0 8px; line-height: 1.5; }
+  .bk-msg.err { color: #be123c; }
   @media print {
     body { background: white; padding: 0; }
     .app { border: none; border-radius: 0; max-width: 100%; }
@@ -329,7 +364,7 @@ function bpNote(sys, dia) {
 // 상태 (localStorage에 저장 — 이 컴퓨터, 이 브라우저에만 저장됨)
 // ---------------------------------------------------------------------
 let state = {
-  screen: "onboarding", trackId: null, checked: {}, customText: {}, bp: {sys:"", dia:""}, profileDraft: null, crisisNote: null, saveMsg: "", profileMsg: "",
+  screen: "onboarding", trackId: null, checked: {}, customText: {}, bp: {sys:"", dia:""}, level: {}, recDate: "", dirty: false, profileDraft: null, backupMsg: "", backupCode: "", restoreText: "", restoreArmed: false, crisisNote: null, saveMsg: "", profileMsg: "",
   historyView: "list", calYear: new Date().getFullYear(), calMonth: new Date().getMonth(), calSelected: todayStr(),
   reportRange: null, rangeStart: "", rangeEnd: "", checkupDate: "",
 };
@@ -383,7 +418,7 @@ function removeEvent(date, idxInDay) {
 
 // 하루치 기록을 한 덩어리로 모으기 (체크 항목 + 직접 쓴 증상 + 혈압 + 있었던 일)
 function dayRecord(track, entry, dayEvents) {
-  const items = entry ? Object.entries(entry.checked||{}).filter(([,v])=>v).map(([k]) => { const [cat,item] = k.split("::"); return {cat, item}; }) : [];
+  const items = entry ? Object.entries(entry.checked||{}).filter(([,v])=>v).map(([k]) => { const [cat,item] = k.split("::"); return {cat, item, level: levelOf(entry, k)}; }) : [];
   const customs = entry ? Object.entries(entry.customText||{}).filter(([,v]) => v && v.trim()).map(([cat,text]) => ({cat, item: text.trim(), custom: true})) : [];
   const bp = entry && entry.bp && entry.bp.sys && entry.bp.dia ? entry.bp : null;
   return { symptoms: [...items, ...customs], bp, events: dayEvents || [] };
@@ -391,20 +426,38 @@ function dayRecord(track, entry, dayEvents) {
 function getCheckupDate() { return loadJSON(storeKey("checkupdate"), ""); }
 function saveCheckupDate(val) { saveJSON(storeKey("checkupdate"), val); }
 
+function shiftDate(str, days) {
+  const d = new Date(str + "T00:00:00"); d.setDate(d.getDate() + days);
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
 function findLastYearEntry() {
   const entries = getEntries();
-  const t = new Date(todayStr()+"T00:00:00");
+  const t = new Date(state.recDate+"T00:00:00");
   const lastYearStr = `${t.getFullYear()-1}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
   return entries.find(e => e.date === lastYearStr);
 }
 
+// 기록 중인 날짜(recDate)의 저장된 내용을 화면 상태로 불러오기
+function loadRecDate(date) {
+  state.recDate = date;
+  const e = getEntries().find(x => x.date === date);
+  state.checked = e ? {...(e.checked||{})} : {};
+  state.customText = e ? {...(e.customText||{})} : {};
+  state.bp = e && e.bp ? {...e.bp} : {sys:"", dia:""};
+  state.level = e && e.level ? {...e.level} : {};
+  state.dirty = false; state.crisisNote = null; state.saveMsg = "";
+}
+// 다른 날짜로 이동 — 고치던 내용이 있으면 자동 저장 후 이동
+function goRecDate(date) {
+  if (date > todayStr()) return;
+  if (state.dirty) writeEntry();
+  loadRecDate(date);
+  render();
+}
+
 function selectTrack(id) {
-  state.trackId = id; state.screen = "checklist"; state.saveMsg = ""; state.crisisNote = null;
-  const entries = getEntries();
-  const today = entries.find(e => e.date === todayStr());
-  state.checked = today ? today.checked : {};
-  state.customText = today ? (today.customText || {}) : {};
-  state.bp = today && today.bp ? {...today.bp} : {sys:"", dia:""};
+  state.trackId = id; state.screen = "checklist";
+  loadRecDate(todayStr());
   state.profileDraft = null;
   render();
 }
@@ -412,6 +465,9 @@ function selectTrack(id) {
 function toggleItem(catName, item, isCrisis) {
   const key = catName + "::" + item;
   state.checked[key] = !state.checked[key];
+  if (state.checked[key] && !state.level[key]) state.level[key] = 1;
+  if (!state.checked[key]) delete state.level[key];
+  state.dirty = true;
   if (isCrisis && state.checked[key]) {
     const track = TRACKS[state.trackId];
     const cat = track.categories.find(c => c.name === catName);
@@ -419,19 +475,90 @@ function toggleItem(catName, item, isCrisis) {
   }
   render();
 }
+function setLevel(key, lv) { state.level[key] = lv; state.dirty = true; render(); }
 
-function updateCustom(catName, val) { state.customText[catName] = val; }
+function updateCustom(catName, val) { state.customText[catName] = val; state.dirty = true; }
 
-function saveEntry() {
-  const entries = getEntries().filter(e => e.date !== todayStr());
-  const entry = { date: todayStr(), checked: {...state.checked}, customText: {...state.customText} };
+function writeEntry() {
+  const date = state.recDate;
+  const entries = getEntries().filter(e => e.date !== date);
+  const entry = { date, checked: {...state.checked}, customText: {...state.customText}, level: {...state.level} };
   if (state.trackId === "adult" && state.bp.sys && state.bp.dia) entry.bp = { sys: state.bp.sys, dia: state.bp.dia };
   entries.unshift(entry);
   entries.sort((a,b) => a.date < b.date ? 1 : -1);
   saveJSON(storeKey("entries"), entries);
-  state.saveMsg = "오늘 기록이 저장됐어요.";
+  state.dirty = false;
+}
+function saveEntry() {
+  writeEntry();
+  state.saveMsg = state.recDate === todayStr() ? "오늘 기록이 저장됐어요." : `${formatDate(state.recDate)} 기록이 저장됐어요.`;
   render();
   setTimeout(() => { state.saveMsg = ""; render(); }, 2500);
+}
+
+// 증상 강도
+const LEVELS = { 1: "약", 2: "중", 3: "강" };
+function levelOf(entry, key) { return entry && entry.level ? entry.level[key] : undefined; }
+
+// 같은 증상이 며칠째 이어지는지 (오늘 기록이 없으면 어제부터 셈)
+function symptomStreaks() {
+  const entries = getEntries();
+  const byDate = {}; entries.forEach(e => byDate[e.date] = e);
+  let start = todayStr();
+  if (!byDate[start]) start = shiftDate(start, -1);
+  const first = byDate[start];
+  if (!first) return [];
+  const out = [];
+  Object.entries(first.checked||{}).filter(([,v]) => v).forEach(([key]) => {
+    let n = 0, d = start;
+    while (byDate[d] && byDate[d].checked && byDate[d].checked[key]) { n++; d = shiftDate(d, -1); }
+    if (n >= 3) { const [cat, item] = key.split("::"); out.push({ key, cat, item, days: n }); }
+  });
+  return out.sort((a,b) => b.days - a.days);
+}
+
+// ---------------- 백업·복원 ----------------
+function collectBackup() {
+  const data = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith("bodysign_")) data[k] = localStorage.getItem(k);
+  }
+  return { app: "body-sign", version: 1, exportedAt: new Date().toISOString(), data };
+}
+function backupCode() {
+  const json = JSON.stringify(collectBackup());
+  return "BODYSIGN1:" + btoa(unescape(encodeURIComponent(json)));
+}
+function parseBackup(text) {
+  text = (text || "").trim();
+  if (!text) throw new Error("내용이 비어 있어요.");
+  let json = text;
+  if (text.startsWith("BODYSIGN1:")) json = decodeURIComponent(escape(atob(text.slice(10).replace(/\s/g, ""))));
+  const obj = JSON.parse(json);
+  if (!obj || obj.app !== "body-sign" || typeof obj.data !== "object") { const e = new Error("바디시그널 백업이 아니에요."); e.friendly = true; throw e; }
+  return obj;
+}
+function restoreBackup(obj) {
+  // 기존 바디시그널 데이터를 지우고 백업 내용으로 교체
+  const old = [];
+  for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("bodysign_")) old.push(k); }
+  old.forEach(k => localStorage.removeItem(k));
+  Object.entries(obj.data).forEach(([k, v]) => { if (k.startsWith("bodysign_")) localStorage.setItem(k, v); });
+}
+function downloadBackup() {
+  try {
+    const blob = new Blob([JSON.stringify(collectBackup(), null, 1)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `bodysign-backup-${todayStr()}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+    state.backupMsg = "백업 파일을 저장했어요. 다운로드 폴더를 확인해주세요. (저장이 안 됐다면 아래 '백업 코드 복사'를 써주세요)";
+  } catch (e) {
+    state.backupMsg = "이 화면에서는 파일 저장이 막혀 있어요. 아래 '백업 코드 복사'를 써주세요.";
+  }
+  render();
 }
 
 function saveProfileFields() {
@@ -537,10 +664,23 @@ function renderScreenBody(track) {
 }
 
 function renderChecklist(track) {
-  let html = `<div class="screen">`;
+  const isToday = state.recDate === todayStr();
+  const dayWord = isToday ? "오늘" : formatDate(state.recDate);
+  const wd = ["일","월","화","수","목","금","토"][new Date(state.recDate+"T00:00:00").getDay()];
+  let html = `<div class="screen">
+    <div class="date-nav">
+      <button id="rec-prev" aria-label="전날">‹</button>
+      <div class="date-nav-center">
+        <p class="dn-date">${formatDate(state.recDate)} (${wd})${isToday ? ' <span class="dn-today">오늘</span>' : ''}</p>
+        ${isToday ? '<p class="dn-sub">‹ 를 눌러 지난 날짜도 기록할 수 있어요</p>' : '<button class="dn-back" id="rec-today">오늘로 돌아가기</button>'}
+      </div>
+      <button id="rec-next" aria-label="다음날" ${isToday ? 'disabled' : ''}>›</button>
+    </div>`;
+  if (!isToday) html += `<div class="past-note">✏️ ${dayWord} 기록을 ${getEntries().some(e=>e.date===state.recDate) ? '수정' : '추가'}하고 있어요.</div>`;
   if (state.crisisNote) html += `<div class="crisis-note">${state.crisisNote}</div>`;
+  if (isToday) html += renderNudge(track);
 
-  const lastYear = findLastYearEntry();
+  const lastYear = isToday ? findLastYearEntry() : null;
   if (lastYear) {
     const items = Object.entries(lastYear.checked||{}).filter(([,v])=>v).map(([k])=>k.split("::")[1]);
     if (items.length > 0) {
@@ -552,7 +692,7 @@ function renderChecklist(track) {
     const note = bpNote(state.bp.sys, state.bp.dia);
     html += `
       <div class="bp-box">
-        <p class="bp-title">🩸 오늘 혈압 <span style="font-weight:400; color:#e11d48;">(선택 · 잰 날만 적어주세요)</span></p>
+        <p class="bp-title">🩸 ${dayWord} 혈압 <span style="font-weight:400; color:#e11d48;">(선택 · 잰 날만 적어주세요)</span></p>
         <div class="bp-inputs">
           <input type="number" inputmode="numeric" id="bp-sys" placeholder="수축기 예: 120" value="${esc(state.bp.sys)}">
           <span>/</span>
@@ -570,11 +710,18 @@ function renderChecklist(track) {
       const isChecked = !!state.checked[key];
       const isCrisis = cat.crisisItem === item;
       html += `
-        <label class="item-row ${isChecked ? 'checked-item' : ''}" style="${isChecked ? `background:${track.bg}; color:${track.color};` : ''}"
+        <div class="item-wrap ${isChecked ? 'on' : ''}" style="${isChecked ? `background:${track.bg};` : ''}">
+        <label class="item-row ${isChecked ? 'checked-item' : ''}" style="${isChecked ? `background:transparent; color:${track.color}; margin:0;` : ''}"
           data-cat="${cat.name}" data-item="${item}" data-crisis="${isCrisis}">
           <span class="checkbox" style="${isChecked ? `background:${track.color}; border-color:transparent;` : ''}">${isChecked ? '✓' : ''}</span>
           ${item}
         </label>`;
+      if (isChecked && !isCrisis) {
+        const lv = state.level[key] || 1;
+        html += `<div class="level-row"><span>얼마나?</span>${[1,2,3].map(n =>
+          `<button class="level-btn ${lv===n?'on':''}" data-level="${esc(key)}|${n}" style="${lv===n ? `background:${track.color}; border-color:${track.color};` : ''}">${LEVELS[n]}</button>`).join('')}</div>`;
+      }
+      html += `</div>`;
     });
     html += `
       <div class="custom-input-wrap">
@@ -585,11 +732,35 @@ function renderChecklist(track) {
   });
   const checkedCount = Object.values(state.checked).filter(Boolean).length;
   html += `
-    <button class="save-btn" id="btn-save" style="background:${track.color}">오늘 기록 저장 ${checkedCount>0 ? `(${checkedCount})` : ''}</button>
+    <button class="save-btn" id="btn-save" style="background:${track.color}">${dayWord} 기록 저장 ${checkedCount>0 ? `(${checkedCount})` : ''}</button>
     ${state.saveMsg ? `<p class="save-msg">${state.saveMsg}</p>` : ''}
     ${renderFinder(track)}
   </div>`;
   return html;
+}
+
+// '병원 가볼까요?' 안내 카드
+function renderNudge(track) {
+  if (loadJSON(storeKey("nudgehide"), "") === todayStr()) return "";
+  const streaks = symptomStreaks();
+  if (!streaks.length) return "";
+  const crisisItems = track.categories.filter(c => c.crisisItem).map(c => c.name + "::" + c.crisisItem);
+  const crisis = streaks.find(s => crisisItems.includes(s.key));
+  if (crisis) {
+    const cat = track.categories.find(c => c.name === crisis.cat);
+    return `<div class="crisis-note">💗 <b>${crisis.days}일째 힘든 날이 이어지고 있어요.</b><br>${cat.crisisNote}</div>`;
+  }
+  const list = streaks.slice(0, 3);
+  return `<div class="nudge">
+    <button class="x-btn nudge-x" id="btn-nudge-hide" title="오늘은 그만 보기">✕</button>
+    <p class="nudge-title">🏥 병원 가볼까요?</p>
+    ${list.map(s => {
+      const dept = (DEPT[state.trackId]||{})[s.cat];
+      return `<div class="nudge-row"><span><b>${esc(shortOf(s.item))}</b> 증상이 <b>${s.days}일째</b> 이어지고 있어요.</span>
+        ${dept ? `<a class="dept-btn" href="${mapUrl(dept)}" target="_blank" rel="noopener">근처 ${dept}</a>` : ''}</div>`;
+    }).join('')}
+    <p class="nudge-foot">진료과는 참고용이에요. 증상이 심하면 미루지 말고 진료를 받아보세요.</p>
+  </div>`;
 }
 
 function renderFinder(track) {
@@ -660,7 +831,7 @@ function renderHistory(track) {
       html += `<div class="history-card"><p class="history-date">📅 ${formatDate(date)}</p>`;
       if (!rec.symptoms.length && !rec.bp && !rec.events.length) html += `<p style="font-size:11px;color:#d6d3d1;margin:0;">체크된 항목 없음</p>`;
       if (rec.bp) html += `<span class="chip" style="background:#ffe4e6; color:#9f1239; font-weight:600;">🩸 ${esc(rec.bp.sys)}/${esc(rec.bp.dia)}</span>`;
-      rec.symptoms.forEach(s => html += `<span class="chip" style="background:${catColor(track,s.cat)}1f; color:#292524; border-left:3px solid ${catColor(track,s.cat)}; border-radius:6px;">${s.custom ? '✏️ ' : ''}${esc(s.item)}</span>`);
+      rec.symptoms.forEach(s => html += `<span class="chip" style="background:${catColor(track,s.cat)}1f; color:#292524; border-left:3px solid ${catColor(track,s.cat)}; border-radius:6px;">${s.custom ? '✏️ ' : ''}${esc(s.item)}${s.level ? ` <b>·${LEVELS[s.level]}</b>` : ''}</span>`);
       rec.events.forEach(ev => html += `<span class="cal-event-tag">🏷️ ${esc(ev.label)}</span>`);
       html += `</div>`;
     });
@@ -699,7 +870,10 @@ function renderCalendarBlock(track, entries) {
     const labels = [];
     if (rec.bp) labels.push(`<span class="cal-label bp">${esc(rec.bp.sys)}/${esc(rec.bp.dia)}</span>`);
     rec.events.forEach(ev => labels.push(`<span class="cal-label ev">${esc(ev.label)}</span>`));
-    rec.symptoms.forEach(s => labels.push(`<span class="cal-label" style="border-color:${catColor(track,s.cat)}; background:${catColor(track,s.cat)}14;">${esc(s.custom ? s.item : shortOf(s.item))}</span>`));
+    rec.symptoms.forEach(s => {
+      const bgA = s.level === 3 ? "55" : s.level === 2 ? "30" : "14";
+      labels.push(`<span class="cal-label" style="border-color:${catColor(track,s.cat)}; background:${catColor(track,s.cat)}${bgA};${s.level===3?' font-weight:700;':''}">${esc(s.custom ? s.item : shortOf(s.item))}</span>`);
+    });
     const shown = labels.slice(0, MAX_LABELS).join("");
     const more = labels.length > MAX_LABELS ? `<span class="cal-more">+${labels.length - MAX_LABELS}</span>` : "";
     html += `
@@ -721,13 +895,14 @@ function renderCalendarBlock(track, entries) {
   } else {
     if (selRec.bp) html += `<div class="cal-detail-row" style="color:#9f1239; font-weight:600;">🩸 혈압 ${esc(selRec.bp.sys)}/${esc(selRec.bp.dia)} mmHg</div>`;
     selRec.symptoms.forEach(it => {
-      html += `<div class="cal-detail-row"><span style="width:6px;height:6px;border-radius:50%;background:${catColor(track,it.cat)};flex-shrink:0;"></span>${esc(it.cat)} · ${it.custom ? '✏️ ' : ''}${esc(it.item)}</div>`;
+      html += `<div class="cal-detail-row"><span style="width:6px;height:6px;border-radius:50%;background:${catColor(track,it.cat)};flex-shrink:0;"></span>${esc(it.cat)} · ${it.custom ? '✏️ ' : ''}${esc(it.item)}${it.level ? ` <b style="color:${catColor(track,it.cat)};">(${LEVELS[it.level]})</b>` : ''}</div>`;
     });
     selEvents.forEach((ev, i) => {
       html += `<div class="cal-detail-row"><span class="cal-event-tag" style="margin:0;">🏷️ ${esc(ev.label)}</span><button class="x-btn" data-del-event="${i}" title="삭제">✕</button></div>`;
     });
   }
   html += `
+    ${sel <= todayStr() ? `<button class="range-btn" id="btn-edit-day" style="margin:10px 0 0;">✏️ 이날 증상 기록 ${selRec.symptoms.length || selRec.bp ? '수정' : '추가'}하기</button>` : ''}
     <div class="event-input-wrap">
       <input type="text" id="event-input" placeholder="이날 있었던 일 (여행, 예방접종 등)">
       <button id="btn-add-event">추가</button>
@@ -838,8 +1013,29 @@ function renderProfile() {
 
     <button class="save-profile-btn" id="btn-save-profile">💾 프로필 저장</button>
     ${state.profileMsg ? `<p class="save-msg">${state.profileMsg}</p>` : ''}
+    ${renderBackup()}
   </div>`;
   return html;
+}
+
+function renderBackup() {
+  const m = state.backupMsg;
+  return `
+    <div class="backup-box">
+      <p class="bk-title">🗂️ 기록 백업·복원</p>
+      <p class="bk-sub">기록은 이 폰의 이 브라우저에만 저장돼요. 폰을 바꾸거나 캐시를 지우기 전에 꼭 백업해두세요. (영유아·초중고·성인 기록 모두 함께 저장돼요)</p>
+      <div class="bk-btns">
+        <button class="bk-btn dark" id="btn-bk-file">💾 백업 파일 저장</button>
+        <button class="bk-btn" id="btn-bk-code">📋 백업 코드 복사</button>
+      </div>
+      ${state.backupCode ? `<textarea id="bk-code-out" readonly>${esc(state.backupCode)}</textarea>` : ''}
+      ${m ? `<p class="bk-msg ${state.backupErr ? 'err' : ''}">${esc(m)}</p>` : ''}
+      <p class="bk-title" style="margin-top:14px;">📂 백업 불러오기</p>
+      <p class="bk-sub">백업 파일을 고르거나, 복사해둔 백업 코드를 붙여넣으세요. <b>지금 이 폰의 기록은 백업 내용으로 바뀌어요.</b></p>
+      <input type="file" id="bk-file-in" accept=".json,application/json,text/plain" style="font-size:11px; margin-bottom:8px; width:100%;">
+      <textarea id="bk-code-in" placeholder="BODYSIGN1: 로 시작하는 백업 코드를 붙여넣으세요">${esc(state.restoreText)}</textarea>
+      <button class="bk-btn ${state.restoreArmed ? 'warn' : 'dark'}" id="btn-bk-restore" style="width:100%;">${state.restoreArmed ? '⚠️ 정말 바꿀까요? 한 번 더 누르면 복원돼요' : '복원하기'}</button>
+    </div>`;
 }
 
 function renderSharing(track) {
@@ -921,7 +1117,7 @@ function renderReport(track) {
     const rec = dayRecord(track, e, allEvents.filter(ev => ev.date === e.date));
     const parts = [];
     if (rec.bp) parts.push(`혈압 ${esc(rec.bp.sys)}/${esc(rec.bp.dia)}`);
-    rec.symptoms.forEach(s => parts.push(esc(s.item)));
+    rec.symptoms.forEach(s => parts.push(esc(s.item) + (s.level ? `(${LEVELS[s.level]})` : "")));
     if (!parts.length) return;
     html += `<p style="font-size:11px; color:#a8a29e; margin:6px 0 2px;">${formatDate(e.date)}${rec.events.length ? ` · 🏷️ ${rec.events.map(ev=>esc(ev.label)).join(", ")}` : ''}</p><p style="font-size:12px; margin:0 0 6px;">${parts.join(", ")}</p>`;
   });
@@ -1025,10 +1221,56 @@ function attachCommonEvents() {
   ["sys","dia"].forEach(k => {
     const inp = document.getElementById("bp-" + k);
     if (inp) inp.addEventListener("input", () => {
-      state.bp[k] = inp.value;
+      state.bp[k] = inp.value; state.dirty = true;
       const note = bpNote(state.bp.sys, state.bp.dia), el = document.getElementById("bp-note");
       if (el) { el.textContent = note; el.style.display = note ? "" : "none"; }
     });
+  });
+
+  // 날짜 이동
+  const recPrev = document.getElementById("rec-prev"); if (recPrev) recPrev.addEventListener("click", () => goRecDate(shiftDate(state.recDate, -1)));
+  const recNext = document.getElementById("rec-next"); if (recNext) recNext.addEventListener("click", () => goRecDate(shiftDate(state.recDate, 1)));
+  const recToday = document.getElementById("rec-today"); if (recToday) recToday.addEventListener("click", () => goRecDate(todayStr()));
+  const editDay = document.getElementById("btn-edit-day");
+  if (editDay) editDay.addEventListener("click", () => { if (state.dirty) writeEntry(); loadRecDate(state.calSelected); state.screen = "checklist"; render(); window.scrollTo(0, 0); });
+
+  // 증상 강도
+  document.querySelectorAll("[data-level]").forEach(b => b.addEventListener("click", e => {
+    e.preventDefault(); e.stopPropagation();
+    const i = b.dataset.level.lastIndexOf("|"); setLevel(b.dataset.level.slice(0, i), +b.dataset.level.slice(i + 1));
+  }));
+
+  // 병원 가볼까요 — 오늘은 그만 보기
+  const nudgeHide = document.getElementById("btn-nudge-hide");
+  if (nudgeHide) nudgeHide.addEventListener("click", () => { saveJSON(storeKey("nudgehide"), todayStr()); render(); });
+
+  // 백업·복원
+  const bkFile = document.getElementById("btn-bk-file"); if (bkFile) bkFile.addEventListener("click", () => { state.backupErr = false; downloadBackup(); });
+  const bkCode = document.getElementById("btn-bk-code");
+  if (bkCode) bkCode.addEventListener("click", () => {
+    state.backupCode = backupCode(); state.backupErr = false;
+    const done = ok => { state.backupMsg = ok ? "백업 코드를 복사했어요. 카톡 나에게 보내기나 메모장에 붙여넣어 보관하세요." : "아래 코드를 길게 눌러 전체 선택 후 복사해 보관하세요."; render(); };
+    try { navigator.clipboard.writeText(state.backupCode).then(() => done(true), () => done(false)); } catch (e) { done(false); }
+  });
+  const bkCodeIn = document.getElementById("bk-code-in");
+  if (bkCodeIn) bkCodeIn.addEventListener("input", () => { state.restoreText = bkCodeIn.value; state.restoreArmed = false; });
+  const bkFileIn = document.getElementById("bk-file-in");
+  if (bkFileIn) bkFileIn.addEventListener("change", () => {
+    const f = bkFileIn.files && bkFileIn.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => { state.restoreText = String(r.result || ""); state.restoreArmed = false; state.backupMsg = `'${f.name}' 파일을 불러왔어요. 아래 복원하기를 눌러주세요.`; state.backupErr = false; render(); };
+    r.readAsText(f);
+  });
+  const bkRestore = document.getElementById("btn-bk-restore");
+  if (bkRestore) bkRestore.addEventListener("click", () => {
+    let obj;
+    try { obj = parseBackup(state.restoreText); }
+    catch (e) { state.backupMsg = "복원할 수 없어요: " + (e.friendly || e.message === "내용이 비어 있어요." ? e.message : "백업 코드가 잘렸거나 올바르지 않아요."); state.backupErr = true; state.restoreArmed = false; render(); return; }
+    if (!state.restoreArmed) { state.restoreArmed = true; render(); return; }
+    restoreBackup(obj);
+    state.restoreArmed = false; state.restoreText = ""; state.backupCode = "";
+    state.backupMsg = `복원했어요! (${(obj.exportedAt||"").slice(0,10)} 백업)`; state.backupErr = false;
+    state.profileDraft = null; loadRecDate(todayStr()); render();
   });
 
   // 지도 앱 선택
