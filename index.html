@@ -33,6 +33,8 @@
   .header .date { font-size: 11px; color: #a8a29e; margin: 2px 0 0; }
   .back-btn { background: none; border: none; font-size: 18px; color: #a8a29e; cursor: pointer; padding: 4px 8px; }
   .badge { font-size: 11px; padding: 4px 10px; border-radius: 999px; }
+  .profile-btn { display: flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 999px; border: none; cursor: pointer; }
+  .profile-btn.active { outline: 2px solid currentColor; outline-offset: 1px; }
   .tabs { display: flex; border-bottom: 1px solid #f0f0ef; overflow-x: auto; }
   .tab-btn {
     flex: 1; padding: 10px 4px; font-size: 12px; font-weight: 500;
@@ -145,14 +147,21 @@
   .cal-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
   .cal-nav button { background: none; border: none; font-size: 16px; color: #a8a29e; cursor: pointer; padding: 4px 10px; }
   .cal-nav .cal-title { font-size: 13px; font-weight: 600; }
-  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 6px; text-align: center; margin-bottom: 16px; }
-  .cal-dow { font-size: 10px; color: #a8a29e; padding-bottom: 4px; }
-  .cal-day { cursor: pointer; padding-top: 2px; border-radius: 10px; }
-  .cal-day .num { font-size: 11px; margin: 0 0 3px; }
-  .cal-day.selected { background: #f5f5f4; }
-  .cal-day.today .num { font-weight: 700; }
-  .cal-dots { display: flex; gap: 2px; justify-content: center; height: 5px; }
-  .cal-dot { width: 4px; height: 4px; border-radius: 999px; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; margin: 0 -10px 16px; }
+  .cal-dow { font-size: 11px; color: #78716c; padding-bottom: 6px; text-align: center; font-weight: 600; }
+  .cal-dow.sun, .cal-day.sun .num { color: #e11d48; }
+  .cal-dow.sat, .cal-day.sat .num { color: #2563eb; }
+  .cal-day { cursor: pointer; border-radius: 8px; background: #fafaf9; min-height: 74px; padding: 3px 2px 4px; overflow: hidden; border: 1.5px solid transparent; }
+  .cal-day.empty-cell { background: transparent; cursor: default; }
+  .cal-day .num { font-size: 12px; font-weight: 600; margin: 0 0 3px; text-align: center; color: #44403c; }
+  .cal-day.today .num { display: block; width: 20px; height: 20px; line-height: 20px; margin: 0 auto 3px; border-radius: 999px; background: #1c1917; color: white !important; }
+  .cal-day.selected { border-color: #57534e; background: #f5f5f4; }
+  .cal-label { display: block; font-size: 9.5px; line-height: 1.25; padding: 1px 2px 1px 3px; margin-bottom: 2px; border-left: 2.5px solid; border-radius: 2px; color: #292524; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; word-break: keep-all; overflow-wrap: anywhere; }
+  .cal-label.ev { border-left: none; background: #dbeafe; color: #1e40af; padding-left: 3px; }
+  .cal-label.bp { border-left: none; background: #ffe4e6; color: #9f1239; font-weight: 600; -webkit-line-clamp: 1; }
+  .cal-more { font-size: 9px; color: #a8a29e; padding-left: 3px; }
+  .cal-detail-row .x-btn { margin-left: auto; }
+  .x-btn { background: none; border: none; color: #a8a29e; font-size: 13px; cursor: pointer; padding: 0 4px; }
   .cal-detail { padding: 12px; background: #fafaf9; border-radius: 12px; margin-bottom: 12px; }
   .cal-detail-date { font-size: 12px; font-weight: 600; color: #44403c; margin: 0 0 8px; }
   .cal-detail-row { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #57534e; margin-bottom: 4px; }
@@ -173,6 +182,38 @@
   .checkup-banner .cb-icon { font-size: 18px; }
   .checkup-banner .cb-title { font-size: 13px; font-weight: 600; color: #1d4ed8; margin: 0; }
   .checkup-banner .cb-sub { font-size: 11px; color: #60a5fa; margin: 2px 0 0; }
+
+  /* 혈압 */
+  .bp-box { padding: 12px; background: #fff1f2; border-radius: 12px; margin-bottom: 16px; }
+  .bp-box .bp-title { font-size: 12px; font-weight: 600; color: #be123c; margin: 0 0 8px; }
+  .bp-inputs { display: flex; align-items: center; gap: 6px; }
+  .bp-inputs input { width: 0; flex: 1; padding: 8px 10px; border: 1px solid #fecdd3; border-radius: 8px; font-size: 14px; outline: none; background: white; }
+  .bp-inputs span { color: #a8a29e; font-size: 13px; }
+  .bp-note { font-size: 11px; color: #9f1239; margin: 8px 0 0; line-height: 1.5; }
+
+  /* 지병 이력 카드 */
+  .cond-card { padding: 10px; background: #fafaf9; border-radius: 12px; margin-bottom: 8px; position: relative; }
+  .cond-card .x-btn { position: absolute; top: 6px; right: 4px; }
+  .cond-card input[type=text] { width: 100%; border: none; background: transparent; outline: none; font-size: 13px; padding: 4px 0; }
+  .cond-card .cond-name { font-size: 14px; font-weight: 600; padding-right: 24px !important; }
+  .cond-row { display: flex; gap: 6px; align-items: center; border-top: 1px dashed #e7e5e4; padding-top: 6px; margin-top: 4px; }
+  .status-chips { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+  .status-chip { font-size: 11px; padding: 4px 10px; border-radius: 999px; border: 1px solid #e7e5e4; background: white; color: #78716c; cursor: pointer; }
+  .status-chip.on { background: #1c1917; border-color: #1c1917; color: white; }
+  .add-btn { width: 100%; padding: 10px; border-radius: 12px; border: 1.5px dashed #d6d3d1; background: white; color: #57534e; font-size: 13px; cursor: pointer; margin-bottom: 20px; }
+
+  /* 우리동네 찾기 */
+  .finder { margin-top: 20px; padding: 14px; background: #f0fdf4; border-radius: 14px; }
+  .finder-title { font-size: 13px; font-weight: 700; color: #166534; margin: 0 0 2px; }
+  .finder-sub { font-size: 11px; color: #4d7c0f; margin: 0 0 10px; }
+  .finder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .finder-btn { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 10px 6px; border-radius: 10px; background: white; border: 1px solid #bbf7d0; color: #14532d; font-size: 12px; font-weight: 600; text-decoration: none; }
+  .finder-btn.danger { border-color: #fecdd3; color: #be123c; }
+  .dept-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .dept-btn { padding: 6px 10px; border-radius: 999px; background: #166534; color: white; font-size: 12px; text-decoration: none; font-weight: 600; }
+  .map-pick { display: flex; gap: 4px; justify-content: flex-end; margin-top: 8px; }
+  .map-pick button { font-size: 10px; padding: 3px 8px; border-radius: 999px; border: 1px solid #bbf7d0; background: white; color: #4d7c0f; cursor: pointer; }
+  .map-pick button.on { background: #166534; color: white; border-color: #166534; }
 
   @media print {
     body { background: white; padding: 0; }
@@ -241,23 +282,84 @@ function catColor(track, catName) {
   return CAT_PALETTE[idx % CAT_PALETTE.length] || track.color;
 }
 
+// 달력 칸에 들어갈 짧은 증상 이름
+const SHORT = {
+  "밤에 자주 깬다":"밤중 깸","밤에 경기(놀람)를 한다":"밤 경기","낮잠을 안 자려 한다":"낮잠 거부","잠들기까지 오래 걸린다":"늦게 잠듦","코를 곤다":"코골이",
+  "변이 묽다 / 설사를 한다":"설사","며칠째 변을 안 본다":"변비","소변을 적게 본다":"소변 적음","소변 색이 진하다":"소변 진함","변 색이 평소와 다르다":"변 색 변화",
+  "젖(분유)을 잘 안 먹는다":"수유 거부","먹다가 자주 뱉는다":"자주 뱉음","이유식을 거부한다":"이유식 거부","평소보다 적게 먹는다":"덜 먹음",
+  "발진이 생겼다":"발진","피부가 건조하다":"피부 건조","기저귀 발진이 있다":"기저귀 발진","몸에 설명되지 않는 멍이 있다":"원인 모를 멍",
+  "평소보다 많이 보챈다":"보챔","잘 웃지 않는다":"웃음 줄어듦","안아줘도 잘 안 그친다":"달래기 어려움","평소 좋아하던 것에 흥미를 잃었다":"흥미 저하","낯가림이 갑자기 심해졌다":"낯가림 심함","눈맞춤을 잘 안 한다":"눈맞춤 적음",
+  "배가 아프다":"복통","속이 쓰리다":"속쓰림","체한 느낌이다":"체기","딸꾹질이 자주 나온다":"딸꾹질","구역질이 난다":"구역질","소화가 안 된다":"소화불량","변비·설사가 있다":"변비·설사",
+  "등이 아프다":"등 통증","손목이 아프다":"손목 통증","무릎이 아프다":"무릎 통증","목이 뻐근하다":"목 뻐근","어깨가 결린다":"어깨 결림","목·어깨가 결린다":"목·어깨 결림","허리가 아프다":"허리 통증",
+  "너무 피곤하다":"피곤함","하품이 자주 나온다":"잦은 하품","집중이 잘 안 된다":"집중 안 됨","자고 일어나도 개운하지 않다":"개운치 않음","잠을 잘 못 잔다":"잠 못 잠","낮에 졸음이 쏟아진다":"낮 졸음",
+  "이유 없이 기분이 가라앉는다":"기분 저하","짜증이 자주 난다":"잦은 짜증","의욕이 없다":"의욕 없음","매사에 의욕이 없다":"의욕 없음","감정 기복이 심하다":"감정 기복","짜증·예민함이 늘었다":"예민해짐","눈물이 잦아졌다":"잦은 눈물",
+  "학교 가기 싫다":"등교 싫음","혼자만 밥을 먹고 싶다":"혼밥 원함","친구들이 갑자기 싫어진다":"친구 싫어짐","쉬는 시간에 혼자 있고 싶다":"혼자 있고픔",
+  "입맛이 없다":"입맛 없음","혼자 감당하기 힘든 날이다":"힘든 날",
+  "머리카락이 평소보다 많이 빠진다":"머리 빠짐","머리결이 가늘어진(얇아진) 것 같다":"모발 가늘어짐","머리카락이 푸석푸석해졌다":"모발 푸석","정수리·이마 라인이 넓어진 것 같다":"정수리·이마","원형으로 머리카락이 빠지는 부위가 있다":"원형 탈모","두피가 가렵거나 각질이 많아졌다":"두피 가려움",
+  "걱정이 머리에서 떠나지 않는다":"걱정 많음","심장이 두근거리고 불안하다":"두근거림","잠들기 전 생각이 많아진다":"잠 전 생각",
+  "출근·업무가 유독 버겁게 느껴진다":"업무 버거움","혼자 있고 싶은 날이 잦다":"혼자 있고픔","삶이 무의미하게 느껴지는 날이다":"힘든 날",
+};
+function shortOf(item) { return SHORT[item] || item; }
+
+// 증상 카테고리 → 참고용 진료과
+const DEPT = {
+  infant: { "수면":"소아청소년과","배변·배뇨":"소아청소년과","식욕·수유":"소아청소년과","피부":"소아청소년과","정서·행동":"소아청소년과" },
+  teen: { "소화·복부":"소아청소년과","근골격":"정형외과","피로·컨디션":"소아청소년과","기분·정서":"소아청소년 정신건강의학과","학교·또래관계":"청소년상담복지센터","마음 상태":"소아청소년 정신건강의학과" },
+  adult: { "소화기":"내과","근골격":"정형외과","피부·모발":"피부과","피로·수면":"가정의학과","기분·정서":"정신건강의학과","불안·스트레스":"정신건강의학과","마음 상태":"정신건강의학과" },
+};
+function mapUrl(query) {
+  const q = encodeURIComponent(query);
+  return getMapApp() === "kakao" ? `https://map.kakao.com/link/search/${q}` : `https://map.naver.com/p/search/${q}`;
+}
+function getMapApp() { return loadJSON("bodysign_mapapp", "naver"); }
+
+function esc(s) { return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+// 혈압 판정 (참고용 안내만)
+function bpNote(sys, dia) {
+  sys = +sys; dia = +dia;
+  if (!sys || !dia) return "";
+  if (sys >= 180 || dia >= 120) return "⚠️ 매우 높은 수치예요. 두통·가슴 통증·숨참·시야 이상이 함께 있으면 바로 119에 연락하세요.";
+  if (sys >= 140 || dia >= 90) return "평소보다 높은 편이에요. 여러 날 이어지면 내과 진료를 받아보세요.";
+  if (sys < 90 || dia < 60) return "낮은 편이에요. 어지럼증이 있으면 진료를 받아보세요.";
+  return "";
+}
+
 // ---------------------------------------------------------------------
 // 상태 (localStorage에 저장 — 이 컴퓨터, 이 브라우저에만 저장됨)
 // ---------------------------------------------------------------------
 let state = {
-  screen: "onboarding", trackId: null, checked: {}, customText: {}, crisisNote: null, saveMsg: "", profileMsg: "",
+  screen: "onboarding", trackId: null, checked: {}, customText: {}, bp: {sys:"", dia:""}, profileDraft: null, crisisNote: null, saveMsg: "", profileMsg: "",
   historyView: "list", calYear: new Date().getFullYear(), calMonth: new Date().getMonth(), calSelected: todayStr(),
   reportRange: null, rangeStart: "", rangeEnd: "", checkupDate: "",
 };
 
-function todayStr() { return new Date().toISOString().slice(0,10); }
+// 한국 시간(기기 시간) 기준 날짜 — 예전엔 세계표준시 기준이라 오전 9시 전 기록이 전날로 저장됐음
+function todayStr() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
 function formatDate(str) { const d = new Date(str+"T00:00:00"); return `${d.getMonth()+1}월 ${d.getDate()}일`; }
 function storeKey(kind) { return `bodysign_${kind}_${state.trackId}`; }
 function loadJSON(key, fallback) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch(e) { return fallback; } }
 function saveJSON(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch(e) {} }
 
 function getEntries() { return loadJSON(storeKey("entries"), []); }
-function getProfile() { return loadJSON(storeKey("profile"), {height:"",weight:"",allergies:"",medications:"",conditions:""}); }
+function getProfile() {
+  const p = loadJSON(storeKey("profile"), {});
+  const out = { height:"", weight:"", bpSys:"", bpDia:"", allergies:"", medications:"", ...p };
+  // 예전 버전: 지병이 한 줄 글자로 저장돼 있던 것 → 카드 목록으로 옮기기
+  if (!Array.isArray(out.conditionList)) {
+    out.conditionList = (typeof out.conditions === "string" && out.conditions.trim())
+      ? [{ name: out.conditions.trim(), when: "", status: "", memo: "" }] : [];
+  }
+  delete out.conditions;
+  return out;
+}
+const COND_STATUS = ["치료 중","관리 중","완치"];
+function conditionsText(p) {
+  const list = (p.conditionList||[]).filter(c => c.name && c.name.trim());
+  if (!list.length) return "";
+  return list.map(c => esc(c.name) + ([c.when, c.status].filter(Boolean).length ? ` (${[c.when, c.status].filter(Boolean).map(esc).join(", ")})` : "")).join(" · ");
+}
+function profileBpText(p) { return p.bpSys && p.bpDia ? `${esc(p.bpSys)}/${esc(p.bpDia)} mmHg` : ""; }
 function getSharing() {
   const s = loadJSON(storeKey("sharing"), null);
   if (s) return s;
@@ -271,6 +373,20 @@ function addEvent(date, label) {
   events.push({ date, label: label.trim() });
   saveJSON(storeKey("events"), events);
   render();
+}
+function removeEvent(date, idxInDay) {
+  const events = getEvents();
+  let n = -1;
+  const i = events.findIndex(ev => ev.date === date && (++n) === idxInDay);
+  if (i >= 0) { events.splice(i, 1); saveJSON(storeKey("events"), events); render(); }
+}
+
+// 하루치 기록을 한 덩어리로 모으기 (체크 항목 + 직접 쓴 증상 + 혈압 + 있었던 일)
+function dayRecord(track, entry, dayEvents) {
+  const items = entry ? Object.entries(entry.checked||{}).filter(([,v])=>v).map(([k]) => { const [cat,item] = k.split("::"); return {cat, item}; }) : [];
+  const customs = entry ? Object.entries(entry.customText||{}).filter(([,v]) => v && v.trim()).map(([cat,text]) => ({cat, item: text.trim(), custom: true})) : [];
+  const bp = entry && entry.bp && entry.bp.sys && entry.bp.dia ? entry.bp : null;
+  return { symptoms: [...items, ...customs], bp, events: dayEvents || [] };
 }
 function getCheckupDate() { return loadJSON(storeKey("checkupdate"), ""); }
 function saveCheckupDate(val) { saveJSON(storeKey("checkupdate"), val); }
@@ -287,7 +403,9 @@ function selectTrack(id) {
   const entries = getEntries();
   const today = entries.find(e => e.date === todayStr());
   state.checked = today ? today.checked : {};
-  state.customText = today ? today.customText : {};
+  state.customText = today ? (today.customText || {}) : {};
+  state.bp = today && today.bp ? {...today.bp} : {sys:"", dia:""};
+  state.profileDraft = null;
   render();
 }
 
@@ -306,7 +424,9 @@ function updateCustom(catName, val) { state.customText[catName] = val; }
 
 function saveEntry() {
   const entries = getEntries().filter(e => e.date !== todayStr());
-  entries.unshift({ date: todayStr(), checked: {...state.checked}, customText: {...state.customText} });
+  const entry = { date: todayStr(), checked: {...state.checked}, customText: {...state.customText} };
+  if (state.trackId === "adult" && state.bp.sys && state.bp.dia) entry.bp = { sys: state.bp.sys, dia: state.bp.dia };
+  entries.unshift(entry);
   entries.sort((a,b) => a.date < b.date ? 1 : -1);
   saveJSON(storeKey("entries"), entries);
   state.saveMsg = "오늘 기록이 저장됐어요.";
@@ -315,14 +435,10 @@ function saveEntry() {
 }
 
 function saveProfileFields() {
-  const p = {
-    height: document.getElementById("f-height").value,
-    weight: document.getElementById("f-weight").value,
-    allergies: document.getElementById("f-allergies").value,
-    medications: document.getElementById("f-medications").value,
-    conditions: document.getElementById("f-conditions").value,
-  };
+  const p = {...state.profileDraft};
+  p.conditionList = (p.conditionList||[]).filter(c => (c.name||"").trim() || (c.memo||"").trim());
   saveJSON(storeKey("profile"), p);
+  state.profileDraft = JSON.parse(JSON.stringify(p));
   state.profileMsg = "프로필이 저장됐어요.";
   render();
   setTimeout(() => { state.profileMsg = ""; render(); }, 2000);
@@ -343,7 +459,10 @@ function toggleSharingCat(memberId, catName) {
   render();
 }
 
-function setScreen(scr) { state.screen = scr; render(); }
+function setScreen(scr) {
+  if (scr === "profile" && state.screen !== "profile") state.profileDraft = null; // 저장된 값으로 새로 불러오기
+  state.screen = scr; render();
+}
 function goHome() { state.screen = "onboarding"; state.trackId = null; render(); }
 
 // ---------------------------------------------------------------------
@@ -399,11 +518,11 @@ function renderHeader(track) {
         <p class="title">바디시그널 · ${track.label}</p>
         <p class="date">${formatDate(todayStr())}</p>
       </div>
-      <span class="badge" style="background:${track.bg}; color:${track.color};">${track.label}</span>
+      <button class="profile-btn ${state.screen==='profile'?'active':''}" id="btn-profile" style="background:${track.bg}; color:${track.color};">👤 프로필</button>
     </div>`;
 }
 function renderTabs() {
-  const tabs = [["checklist","오늘"],["history","통계"],["profile","프로필"],["sharing","공유"]];
+  const tabs = [["checklist","오늘"],["history","통계"],["sharing","공유"]];
   return `<div class="tabs no-print">` + tabs.map(([id,label]) =>
     `<button class="tab-btn ${state.screen===id?'active':''}" data-tab="${id}">${label}</button>`
   ).join("") + `</div>`;
@@ -427,6 +546,21 @@ function renderChecklist(track) {
     if (items.length > 0) {
       html += `<div class="last-year-card">🕰️ <span><b>작년 오늘</b>엔 "${items.join(", ")}"를 체크하셨어요.</span></div>`;
     }
+  }
+
+  if (state.trackId === "adult") {
+    const note = bpNote(state.bp.sys, state.bp.dia);
+    html += `
+      <div class="bp-box">
+        <p class="bp-title">🩸 오늘 혈압 <span style="font-weight:400; color:#e11d48;">(선택 · 잰 날만 적어주세요)</span></p>
+        <div class="bp-inputs">
+          <input type="number" inputmode="numeric" id="bp-sys" placeholder="수축기 예: 120" value="${esc(state.bp.sys)}">
+          <span>/</span>
+          <input type="number" inputmode="numeric" id="bp-dia" placeholder="이완기 예: 80" value="${esc(state.bp.dia)}">
+          <span>mmHg</span>
+        </div>
+        <p class="bp-note" id="bp-note" style="${note ? '' : 'display:none;'}">${note}</p>
+      </div>`;
   }
 
   track.categories.forEach(cat => {
@@ -453,8 +587,36 @@ function renderChecklist(track) {
   html += `
     <button class="save-btn" id="btn-save" style="background:${track.color}">오늘 기록 저장 ${checkedCount>0 ? `(${checkedCount})` : ''}</button>
     ${state.saveMsg ? `<p class="save-msg">${state.saveMsg}</p>` : ''}
+    ${renderFinder(track)}
   </div>`;
   return html;
+}
+
+function renderFinder(track) {
+  // 오늘 체크한(또는 직접 적은) 카테고리 → 참고용 진료과
+  const cats = new Set();
+  Object.entries(state.checked).forEach(([k,v]) => { if (v) cats.add(k.split("::")[0]); });
+  Object.entries(state.customText).forEach(([c,v]) => { if (v && v.trim()) cats.add(c); });
+  const depts = [...new Set([...cats].map(c => (DEPT[state.trackId]||{})[c]).filter(Boolean))];
+  const app = getMapApp();
+  return `
+    <div class="finder no-print">
+      <p class="finder-title">📍 우리동네 약국·병원 찾기</p>
+      <p class="finder-sub">누르면 ${app === "kakao" ? "카카오맵" : "네이버 지도"}에서 내 주변으로 검색돼요.</p>
+      ${depts.length ? `<p style="font-size:11px; color:#166534; margin:0 0 6px;">오늘 기록 기준 참고 진료과</p>
+      <div class="dept-row">${depts.map(d => `<a class="dept-btn" href="${mapUrl(d)}" target="_blank" rel="noopener">${d} 찾기</a>`).join("")}</div>` : ""}
+      <div class="finder-grid">
+        <a class="finder-btn" href="${mapUrl("약국")}" target="_blank" rel="noopener">💊 내 주변 약국</a>
+        <a class="finder-btn" href="${mapUrl(state.trackId === "adult" ? "병원" : "소아청소년과")}" target="_blank" rel="noopener">🏥 내 주변 ${state.trackId === "adult" ? "병원" : "소아과"}</a>
+        <a class="finder-btn" href="https://www.pharm114.or.kr" target="_blank" rel="noopener">🌙 휴일·심야 약국</a>
+        <a class="finder-btn danger" href="https://www.e-gen.or.kr" target="_blank" rel="noopener">🚑 응급실 찾기</a>
+      </div>
+      <div class="map-pick">
+        <button data-mapapp="naver" class="${app==='naver'?'on':''}">네이버 지도</button>
+        <button data-mapapp="kakao" class="${app==='kakao'?'on':''}">카카오맵</button>
+      </div>
+      <p style="font-size:10px; color:#65a30d; margin:8px 0 0; line-height:1.5;">진료과는 참고용이에요. 숨쉬기 힘들거나 의식이 흐린 응급 상황엔 바로 <a href="tel:119" style="color:inherit; font-weight:700;">119</a>에 전화하세요.</p>
+    </div>`;
 }
 
 function renderHistory(track) {
@@ -474,7 +636,7 @@ function renderHistory(track) {
 
     html += `<p class="stat-label">카테고리별 누적 체크 횟수</p>`;
     if (entries.length === 0) {
-      html += `<p class="empty">아직 기록이 없어요.</p>`;
+      html += `<p class="empty">아직 증상 체크 기록이 없어요.</p>`;
     } else {
       Object.entries(counts).forEach(([name, count]) => {
         const pct = Math.round((count / maxCount) * 100);
@@ -488,11 +650,18 @@ function renderHistory(track) {
     }
     html += `<button class="pdf-btn" id="btn-report">📄 진료 보조 자료(PDF) 만들기</button>`;
     html += `<p class="stat-label">최근 기록</p>`;
-    entries.slice(0,10).forEach(e => {
-      const items = Object.entries(e.checked||{}).filter(([,v])=>v).map(([k])=>k.split("::")[1]);
-      html += `<div class="history-card"><p class="history-date">📅 ${formatDate(e.date)}</p>`;
-      if (items.length===0) html += `<p style="font-size:11px;color:#d6d3d1;margin:0;">체크된 항목 없음</p>`;
-      else items.forEach(it => html += `<span class="chip" style="background:${track.bg}; color:${track.color};">${it}</span>`);
+    // 증상 기록이 있는 날 + '이날 있었던 일'만 적은 날을 모두 합쳐서 최신순으로
+    const events = getEvents();
+    const entryByDate = {}; entries.forEach(e => entryByDate[e.date] = e);
+    const dates = [...new Set([...entries.map(e => e.date), ...events.map(ev => ev.date)])].sort().reverse().slice(0, 14);
+    if (dates.length === 0) html += `<p class="empty">아직 기록이 없어요.</p>`;
+    dates.forEach(date => {
+      const rec = dayRecord(track, entryByDate[date], events.filter(ev => ev.date === date));
+      html += `<div class="history-card"><p class="history-date">📅 ${formatDate(date)}</p>`;
+      if (!rec.symptoms.length && !rec.bp && !rec.events.length) html += `<p style="font-size:11px;color:#d6d3d1;margin:0;">체크된 항목 없음</p>`;
+      if (rec.bp) html += `<span class="chip" style="background:#ffe4e6; color:#9f1239; font-weight:600;">🩸 ${esc(rec.bp.sys)}/${esc(rec.bp.dia)}</span>`;
+      rec.symptoms.forEach(s => html += `<span class="chip" style="background:${catColor(track,s.cat)}1f; color:#292524; border-left:3px solid ${catColor(track,s.cat)}; border-radius:6px;">${s.custom ? '✏️ ' : ''}${esc(s.item)}</span>`);
+      rec.events.forEach(ev => html += `<span class="cal-event-tag">🏷️ ${esc(ev.label)}</span>`);
       html += `</div>`;
     });
   }
@@ -517,39 +686,46 @@ function renderCalendarBlock(track, entries) {
       <button id="cal-next">›</button>
     </div>
     <div class="cal-grid">
-      ${["일","월","화","수","목","금","토"].map(d=>`<div class="cal-dow">${d}</div>`).join("")}`;
-  for (let i=0;i<startWeekday;i++) html += `<div></div>`;
+      ${["일","월","화","수","목","금","토"].map((d,i)=>`<div class="cal-dow ${i===0?'sun':i===6?'sat':''}">${d}</div>`).join("")}`;
+  for (let i=0;i<startWeekday;i++) html += `<div class="cal-day empty-cell"></div>`;
+  const MAX_LABELS = 3;
   for (let d=1; d<=daysInMonth; d++) {
     const dateStr = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
     const isToday = dateStr === todayStr();
     const isSelected = dateStr === state.calSelected;
-    const entry = entryByDate[dateStr];
-    const cats = entry ? [...new Set(Object.entries(entry.checked||{}).filter(([,v])=>v).map(([k])=>k.split("::")[0]))] : [];
+    const wd = (startWeekday + d - 1) % 7;
+    const rec = dayRecord(track, entryByDate[dateStr], events.filter(ev => ev.date === dateStr));
+    // 칸에 들어갈 글자: 혈압 → 있었던 일 → 증상 순
+    const labels = [];
+    if (rec.bp) labels.push(`<span class="cal-label bp">${esc(rec.bp.sys)}/${esc(rec.bp.dia)}</span>`);
+    rec.events.forEach(ev => labels.push(`<span class="cal-label ev">${esc(ev.label)}</span>`));
+    rec.symptoms.forEach(s => labels.push(`<span class="cal-label" style="border-color:${catColor(track,s.cat)}; background:${catColor(track,s.cat)}14;">${esc(s.custom ? s.item : shortOf(s.item))}</span>`));
+    const shown = labels.slice(0, MAX_LABELS).join("");
+    const more = labels.length > MAX_LABELS ? `<span class="cal-more">+${labels.length - MAX_LABELS}</span>` : "";
     html += `
-      <div class="cal-day ${isToday?'today':''} ${isSelected?'selected':''}" data-date="${dateStr}">
-        <p class="num">${d}</p>
-        <div class="cal-dots">${cats.slice(0,3).map(c=>`<span class="cal-dot" style="background:${catColor(track,c)}"></span>`).join("")}</div>
+      <div class="cal-day ${isToday?'today':''} ${isSelected?'selected':''} ${wd===0?'sun':wd===6?'sat':''}" data-date="${dateStr}">
+        <p class="num">${d}</p>${shown}${more}
       </div>`;
   }
   html += `</div>`;
 
   // 선택된 날짜 상세
   const sel = state.calSelected;
-  const selEntry = entryByDate[sel];
   const selEvents = events.filter(ev => ev.date === sel);
-  const selItems = selEntry ? Object.entries(selEntry.checked||{}).filter(([,v])=>v).map(([k])=>{const [cat,item]=k.split("::"); return {cat,item};}) : [];
+  const selRec = dayRecord(track, entryByDate[sel], selEvents);
 
   html += `<div class="cal-detail">
     <p class="cal-detail-date">${formatDate(sel)}${sel===todayStr()?' (오늘)':''}</p>`;
-  if (selItems.length === 0 && selEvents.length === 0) {
+  if (!selRec.symptoms.length && !selRec.events.length && !selRec.bp) {
     html += `<p style="font-size:11px; color:#d6d3d1; margin:0;">기록이 없어요.</p>`;
   } else {
-    selItems.forEach(it => {
-      html += `<div class="cal-detail-row"><span style="width:6px;height:6px;border-radius:50%;background:${catColor(track,it.cat)};flex-shrink:0;"></span>${it.cat} · ${it.item}</div>`;
+    if (selRec.bp) html += `<div class="cal-detail-row" style="color:#9f1239; font-weight:600;">🩸 혈압 ${esc(selRec.bp.sys)}/${esc(selRec.bp.dia)} mmHg</div>`;
+    selRec.symptoms.forEach(it => {
+      html += `<div class="cal-detail-row"><span style="width:6px;height:6px;border-radius:50%;background:${catColor(track,it.cat)};flex-shrink:0;"></span>${esc(it.cat)} · ${it.custom ? '✏️ ' : ''}${esc(it.item)}</div>`;
     });
-    if (selEvents.length > 0) {
-      html += `<div style="margin-top:6px;">` + selEvents.map(ev => `<span class="cal-event-tag">🏷️ ${ev.label}</span>`).join("") + `</div>`;
-    }
+    selEvents.forEach((ev, i) => {
+      html += `<div class="cal-detail-row"><span class="cal-event-tag" style="margin:0;">🏷️ ${esc(ev.label)}</span><button class="x-btn" data-del-event="${i}" title="삭제">✕</button></div>`;
+    });
   }
   html += `
     <div class="event-input-wrap">
@@ -557,10 +733,6 @@ function renderCalendarBlock(track, entries) {
       <button id="btn-add-event">추가</button>
     </div>
   </div>`;
-
-  html += `<div class="legend-row">` + track.categories.map(c =>
-    `<span class="legend-item"><span style="width:5px;height:5px;border-radius:50%;background:${catColor(track,c.name)};"></span>${c.name}</span>`
-  ).join("") + `</div>`;
 
   // 기간 리포트
   html += `
@@ -602,7 +774,9 @@ function renderCheckup(track) {
       <div class="report-section">
         <p class="field-label">기본 정보</p>
         <p style="font-size:12px; margin:2px 0;">키: ${profile.height ? profile.height+'cm' : '미기입'} · 몸무게: ${profile.weight ? profile.weight+'kg' : '미기입'}</p>
-        <p style="font-size:12px; margin:2px 0;">알레르기: ${profile.allergies || '없음'} · 복용약: ${profile.medications || '없음'}</p>
+        ${profileBpText(profile) ? `<p style="font-size:12px; margin:2px 0;">평소 혈압: ${profileBpText(profile)}</p>` : ''}
+        <p style="font-size:12px; margin:2px 0;">알레르기: ${esc(profile.allergies) || '없음'} · 복용약: ${esc(profile.medications) || '없음'}</p>
+        <p style="font-size:12px; margin:2px 0;">지병·과거 진단: ${conditionsText(profile) || '없음'}</p>
       </div>
       <div class="report-section">
         <p class="field-label">최근 기록 요약 (총 ${total}회 체크)</p>`;
@@ -617,21 +791,51 @@ function renderCheckup(track) {
 }
 
 function renderProfile() {
-  const p = getProfile();
+  if (!state.profileDraft) state.profileDraft = getProfile();
+  const p = state.profileDraft;
+  const isAdult = state.trackId === "adult";
   let html = `<div class="screen">
     <button class="checkup-banner" id="btn-checkup">
       <span class="cb-icon">🩺</span>
       <span><p class="cb-title">건강검진 문진표 미리 채우기</p><p class="cb-sub">그동안 쌓인 기록을 문진 참고 자료로 정리해드려요</p></span>
     </button>
     <p class="field-label">기본 신체 정보</p>
-    <div class="field-grid">
-      <div class="field-box"><p class="flabel">📏 키 (cm)</p><input type="number" id="f-height" placeholder="예: 165" value="${p.height||''}"></div>
-      <div class="field-box"><p class="flabel">⚖️ 몸무게 (kg)</p><input type="number" id="f-weight" placeholder="예: 58" value="${p.weight||''}"></div>
+    <div class="field-grid" ${isAdult ? 'style="margin-bottom:8px;"' : ''}>
+      <div class="field-box"><p class="flabel">📏 키 (cm)</p><input type="number" data-pf="height" placeholder="예: 165" value="${esc(p.height)}"></div>
+      <div class="field-box"><p class="flabel">⚖️ 몸무게 (kg)</p><input type="number" data-pf="weight" placeholder="예: 58" value="${esc(p.weight)}"></div>
     </div>
+    ${isAdult ? `
+    <div class="field-box field-full">
+      <p class="flabel">🩸 평소 혈압 (mmHg) <span style="color:#d6d3d1;">· 매일 재는 분은 '오늘' 탭에 기록하세요</span></p>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <input style="flex:1; width:0;" type="number" inputmode="numeric" data-pf="bpSys" placeholder="수축기 120" value="${esc(p.bpSys)}">
+        <span style="color:#a8a29e;">/</span>
+        <input style="flex:1; width:0;" type="number" inputmode="numeric" data-pf="bpDia" placeholder="이완기 80" value="${esc(p.bpDia)}">
+      </div>
+    </div>` : ''}
     <p class="field-label">기초 의료 정보</p>
-    <div class="field-box wide"><p class="flabel">⚠️ 알레르기</p><input type="text" id="f-allergies" placeholder="예: 땅콩, 페니실린" value="${(p.allergies||'').replace(/"/g,'&quot;')}"></div>
-    <div class="field-box wide"><p class="flabel">💊 복용 중인 약</p><input type="text" id="f-medications" placeholder="예: 천식 흡입기" value="${(p.medications||'').replace(/"/g,'&quot;')}"></div>
-    <div class="field-box field-full"><p class="flabel">❤️ 지병·과거 진단 이력</p><input type="text" id="f-conditions" placeholder="예: 아토피, 비염" value="${(p.conditions||'').replace(/"/g,'&quot;')}"></div>
+    <div class="field-box wide"><p class="flabel">⚠️ 알레르기</p><input type="text" data-pf="allergies" placeholder="예: 땅콩, 페니실린" value="${esc(p.allergies)}"></div>
+    <div class="field-box wide" style="margin-bottom:20px;"><p class="flabel">💊 복용 중인 약</p><input type="text" data-pf="medications" placeholder="예: 천식 흡입기" value="${esc(p.medications)}"></div>
+
+    <p class="field-label">❤️ 지병·과거 진단 이력 <span style="font-weight:400; color:#a8a29e;">(${p.conditionList.length}개)</span></p>
+    ${p.conditionList.length === 0 ? `<p style="font-size:11px; color:#a8a29e; margin:0 0 8px;">지금 앓고 있거나, 예전에 앓았다가 나은 병까지 모두 적어두면 진료 때 도움이 돼요.</p>` : ''}
+    ${p.conditionList.map((c, i) => `
+      <div class="cond-card">
+        <button class="x-btn" data-cond-del="${i}" title="삭제">✕</button>
+        <input type="text" class="cond-name" data-cond="${i}|name" placeholder="병명 (예: 당뇨, 요로결석)" value="${esc(c.name)}">
+        <div class="cond-row">
+          <span style="font-size:11px; color:#a8a29e; flex-shrink:0;">진단 시기</span>
+          <input type="text" data-cond="${i}|when" placeholder="예: 2008년, 30대" value="${esc(c.when)}">
+        </div>
+        <div class="status-chips">
+          ${COND_STATUS.map(s => `<button class="status-chip ${c.status===s?'on':''}" data-cond-status="${i}|${s}">${s}</button>`).join('')}
+        </div>
+        <div class="cond-row">
+          <input type="text" data-cond="${i}|memo" placeholder="메모 (예: 수술함, 6개월마다 검사)" value="${esc(c.memo)}">
+        </div>
+      </div>`).join('')}
+    <button class="add-btn" id="btn-add-cond">＋ 진단 이력 추가</button>
+
     <button class="save-profile-btn" id="btn-save-profile">💾 프로필 저장</button>
     ${state.profileMsg ? `<p class="save-msg">${state.profileMsg}</p>` : ''}
   </div>`;
@@ -695,12 +899,14 @@ function renderReport(track) {
         <p class="field-label">기본 정보</p>
         <p style="font-size:12px; margin:2px 0;">키: ${profile.height ? profile.height+'cm' : '미기입'}</p>
         <p style="font-size:12px; margin:2px 0;">몸무게: ${profile.weight ? profile.weight+'kg' : '미기입'}</p>
+        ${profileBpText(profile) ? `<p style="font-size:12px; margin:2px 0;">평소 혈압: ${profileBpText(profile)}</p>` : ''}
       </div>
       <div class="report-section">
         <p class="field-label">기초 의료 정보</p>
-        <p style="font-size:12px; margin:2px 0;">알레르기: ${profile.allergies || '없음'}</p>
-        <p style="font-size:12px; margin:2px 0;">복용 중인 약: ${profile.medications || '없음'}</p>
-        <p style="font-size:12px; margin:2px 0;">지병·과거 진단: ${profile.conditions || '없음'}</p>
+        <p style="font-size:12px; margin:2px 0;">알레르기: ${esc(profile.allergies) || '없음'}</p>
+        <p style="font-size:12px; margin:2px 0;">복용 중인 약: ${esc(profile.medications) || '없음'}</p>
+        <p style="font-size:12px; margin:2px 0 4px;">지병·과거 진단:${(profile.conditionList||[]).filter(c=>c.name).length ? '' : ' 없음'}</p>
+        ${(profile.conditionList||[]).filter(c=>c.name).map(c => `<p style="font-size:12px; margin:2px 0 2px 8px;">• <b>${esc(c.name)}</b>${c.when ? ` · ${esc(c.when)}` : ''}${c.status ? ` · ${esc(c.status)}` : ''}${c.memo ? ` <span style="color:#a8a29e;">(${esc(c.memo)})</span>` : ''}</p>`).join('')}
       </div>
       <div class="report-section">
         <p class="field-label">최근 ${entries.length}일간 기록 요약 (총 ${total}회 체크)</p>`;
@@ -710,10 +916,14 @@ function renderReport(track) {
   if (Object.values(counts).every(c=>c===0)) html += `<p style="font-size:12px; color:#d6d3d1;">기록된 항목이 없어요.</p>`;
   html += `</div><div class="report-section">
         <p class="field-label">기록 일지</p>`;
-  entries.slice(0,10).forEach(e => {
-    const items = Object.entries(e.checked||{}).filter(([,v])=>v).map(([k])=>k.split("::")[1]);
-    if (items.length===0) return;
-    html += `<p style="font-size:11px; color:#a8a29e; margin:6px 0 2px;">${formatDate(e.date)}</p><p style="font-size:12px; margin:0 0 6px;">${items.join(", ")}</p>`;
+  const allEvents = getEvents();
+  entries.slice(0, range ? 60 : 10).forEach(e => {
+    const rec = dayRecord(track, e, allEvents.filter(ev => ev.date === e.date));
+    const parts = [];
+    if (rec.bp) parts.push(`혈압 ${esc(rec.bp.sys)}/${esc(rec.bp.dia)}`);
+    rec.symptoms.forEach(s => parts.push(esc(s.item)));
+    if (!parts.length) return;
+    html += `<p style="font-size:11px; color:#a8a29e; margin:6px 0 2px;">${formatDate(e.date)}${rec.events.length ? ` · 🏷️ ${rec.events.map(ev=>esc(ev.label)).join(", ")}` : ''}</p><p style="font-size:12px; margin:0 0 6px;">${parts.join(", ")}</p>`;
   });
   html += `</div>
       <p style="font-size:10px; color:#d6d3d1; line-height:1.6;">본 자료는 사용자가 직접 기록한 자기보고 데이터이며, 의학적 진단을 대체하지 않습니다. 참고용 진료 보조 자료로만 활용해주세요.</p>
@@ -789,6 +999,45 @@ function attachCommonEvents() {
   const saveBtn = document.getElementById("btn-save"); if (saveBtn) saveBtn.addEventListener("click", saveEntry);
 
   const saveProfileBtn = document.getElementById("btn-save-profile"); if (saveProfileBtn) saveProfileBtn.addEventListener("click", saveProfileFields);
+
+  // 헤더 프로필 버튼
+  const profileBtn = document.getElementById("btn-profile"); if (profileBtn) profileBtn.addEventListener("click", () => setScreen("profile"));
+
+  // 프로필 입력 → 작성 중 내용(draft)에 바로 반영 (추가/삭제 눌러도 안 날아가게)
+  document.querySelectorAll("[data-pf]").forEach(inp => inp.addEventListener("input", () => { state.profileDraft[inp.dataset.pf] = inp.value; }));
+  document.querySelectorAll("[data-cond]").forEach(inp => inp.addEventListener("input", () => {
+    const [i, field] = inp.dataset.cond.split("|"); state.profileDraft.conditionList[+i][field] = inp.value;
+  }));
+  document.querySelectorAll("[data-cond-status]").forEach(b => b.addEventListener("click", () => {
+    const [i, s] = b.dataset.condStatus.split("|"); const c = state.profileDraft.conditionList[+i];
+    c.status = c.status === s ? "" : s; render();
+  }));
+  document.querySelectorAll("[data-cond-del]").forEach(b => b.addEventListener("click", () => {
+    state.profileDraft.conditionList.splice(+b.dataset.condDel, 1); render();
+  }));
+  const addCond = document.getElementById("btn-add-cond");
+  if (addCond) addCond.addEventListener("click", () => {
+    state.profileDraft.conditionList.push({ name:"", when:"", status:"", memo:"" }); render();
+    const names = document.querySelectorAll(".cond-name"); if (names.length) names[names.length-1].focus();
+  });
+
+  // 오늘 혈압
+  ["sys","dia"].forEach(k => {
+    const inp = document.getElementById("bp-" + k);
+    if (inp) inp.addEventListener("input", () => {
+      state.bp[k] = inp.value;
+      const note = bpNote(state.bp.sys, state.bp.dia), el = document.getElementById("bp-note");
+      if (el) { el.textContent = note; el.style.display = note ? "" : "none"; }
+    });
+  });
+
+  // 지도 앱 선택
+  document.querySelectorAll("[data-mapapp]").forEach(b => b.addEventListener("click", () => { saveJSON("bodysign_mapapp", b.dataset.mapapp); render(); }));
+
+  // 달력 '있었던 일' 삭제
+  document.querySelectorAll("[data-del-event]").forEach(b => b.addEventListener("click", () => removeEvent(state.calSelected, +b.dataset.delEvent)));
+  const evInput = document.getElementById("event-input");
+  if (evInput) evInput.addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) addEvent(state.calSelected, evInput.value); });
 
   const reportBtn = document.getElementById("btn-report"); if (reportBtn) reportBtn.addEventListener("click", () => setScreen("report"));
 
