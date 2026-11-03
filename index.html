@@ -561,6 +561,12 @@ function downloadBackup() {
   render();
 }
 
+// 프로필은 입력하는 즉시 자동 저장 (저장 버튼을 안 눌러도 PDF에 반영되게)
+function persistProfile() {
+  const p = {...state.profileDraft};
+  p.conditionList = (p.conditionList||[]).filter(c => (c.name||"").trim() || (c.memo||"").trim());
+  saveJSON(storeKey("profile"), p);
+}
 function saveProfileFields() {
   const p = {...state.profileDraft};
   p.conditionList = (p.conditionList||[]).filter(c => (c.name||"").trim() || (c.memo||"").trim());
@@ -1105,7 +1111,7 @@ function renderReport(track) {
         ${(profile.conditionList||[]).filter(c=>c.name).map(c => `<p style="font-size:12px; margin:2px 0 2px 8px;">• <b>${esc(c.name)}</b>${c.when ? ` · ${esc(c.when)}` : ''}${c.status ? ` · ${esc(c.status)}` : ''}${c.memo ? ` <span style="color:#a8a29e;">(${esc(c.memo)})</span>` : ''}</p>`).join('')}
       </div>
       <div class="report-section">
-        <p class="field-label">최근 ${entries.length}일간 기록 요약 (총 ${total}회 체크)</p>`;
+        <p class="field-label">${range && range.start ? "선택 기간" : "전체 기간"} 기록 요약 (기록한 날 ${entries.length}일 · 총 ${total}회 체크)</p>`;
   Object.entries(counts).filter(([,c])=>c>0).forEach(([name,count]) => {
     html += `<div style="display:flex; justify-content:space-between; font-size:12px; margin:3px 0;"><span>${name}</span><span style="color:#a8a29e;">${count}회</span></div>`;
   });
@@ -1113,7 +1119,7 @@ function renderReport(track) {
   html += `</div><div class="report-section">
         <p class="field-label">기록 일지</p>`;
   const allEvents = getEvents();
-  entries.slice(0, range ? 60 : 10).forEach(e => {
+  entries.forEach(e => {
     const rec = dayRecord(track, e, allEvents.filter(ev => ev.date === e.date));
     const parts = [];
     if (rec.bp) parts.push(`혈압 ${esc(rec.bp.sys)}/${esc(rec.bp.dia)}`);
@@ -1200,16 +1206,16 @@ function attachCommonEvents() {
   const profileBtn = document.getElementById("btn-profile"); if (profileBtn) profileBtn.addEventListener("click", () => setScreen("profile"));
 
   // 프로필 입력 → 작성 중 내용(draft)에 바로 반영 (추가/삭제 눌러도 안 날아가게)
-  document.querySelectorAll("[data-pf]").forEach(inp => inp.addEventListener("input", () => { state.profileDraft[inp.dataset.pf] = inp.value; }));
+  document.querySelectorAll("[data-pf]").forEach(inp => inp.addEventListener("input", () => { state.profileDraft[inp.dataset.pf] = inp.value; persistProfile(); }));
   document.querySelectorAll("[data-cond]").forEach(inp => inp.addEventListener("input", () => {
-    const [i, field] = inp.dataset.cond.split("|"); state.profileDraft.conditionList[+i][field] = inp.value;
+    const [i, field] = inp.dataset.cond.split("|"); state.profileDraft.conditionList[+i][field] = inp.value; persistProfile();
   }));
   document.querySelectorAll("[data-cond-status]").forEach(b => b.addEventListener("click", () => {
     const [i, s] = b.dataset.condStatus.split("|"); const c = state.profileDraft.conditionList[+i];
-    c.status = c.status === s ? "" : s; render();
+    c.status = c.status === s ? "" : s; persistProfile(); render();
   }));
   document.querySelectorAll("[data-cond-del]").forEach(b => b.addEventListener("click", () => {
-    state.profileDraft.conditionList.splice(+b.dataset.condDel, 1); render();
+    state.profileDraft.conditionList.splice(+b.dataset.condDel, 1); persistProfile(); render();
   }));
   const addCond = document.getElementById("btn-add-cond");
   if (addCond) addCond.addEventListener("click", () => {
