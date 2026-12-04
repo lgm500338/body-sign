@@ -258,6 +258,34 @@
   .sum-cat { font-size: 10px; font-weight: 400; color: #a8a29e; margin-left: 4px; }
   .sum-sub { font-size: 11px; color: #78716c; margin: 2px 0 0; }
   .sum-count { font-size: 13px; font-weight: 700; color: #44403c; flex-shrink: 0; }
+  /* 사진 */
+  .photo-box { margin: 14px 0; padding: 12px; border: 1px dashed #d6d3d1; border-radius: 14px; background: #fafaf9; }
+  .photo-title { font-size: 13px; font-weight: 600; margin: 0 0 2px; }
+  .photo-sub { font-size: 11px; color: #a8a29e; margin: 0 0 10px; line-height: 1.5; }
+  .photo-btns { display: flex; gap: 8px; }
+  .photo-add { flex: 1; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 11px 6px; border-radius: 12px; border: 1px solid #e7e5e4; background: white; font-size: 12px; font-weight: 600; color: #44403c; cursor: pointer; }
+  .photo-add.main { background: #1c1917; color: white; border-color: #1c1917; }
+  .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+  .photo-thumb { position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #e7e5e4; cursor: pointer; border: none; padding: 0; }
+  .photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo-thumb .pm { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(transparent, rgba(0,0,0,.65)); color: white; font-size: 10px; padding: 12px 5px 4px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .photo-strip { display: flex; gap: 4px; margin-top: 6px; }
+  .photo-strip .photo-thumb { width: 52px; height: 52px; flex-shrink: 0; border-radius: 8px; }
+  .photo-day { font-size: 12px; font-weight: 600; color: #57534e; margin: 16px 0 0; }
+  .photo-viewer { position: fixed; inset: 0; z-index: 50; background: rgba(12,10,9,.92); display: flex; flex-direction: column; gap: 10px; padding: 16px 14px calc(16px + env(safe-area-inset-bottom, 0px)); }
+  .pv-top { display: flex; justify-content: space-between; align-items: center; color: white; font-size: 14px; font-weight: 600; }
+  .pv-top button { background: none; border: none; color: white; font-size: 22px; cursor: pointer; padding: 4px 8px; }
+  .photo-viewer img { flex: 1; min-height: 0; width: 100%; object-fit: contain; }
+  .photo-viewer input { width: 100%; padding: 12px; border-radius: 12px; border: none; font-size: 14px; }
+  .pv-btns { display: flex; gap: 8px; }
+  .pv-btns button { flex: 1; padding: 12px; border-radius: 12px; border: none; font-size: 14px; font-weight: 600; cursor: pointer; background: #44403c; color: white; }
+  .pv-btns button.dark { background: white; color: #1c1917; }
+  .pv-btns button.warn { background: #e11d48; }
+  .cal-label.ph { background: #f5f5f4; border-color: #78716c; }
+  .report-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .report-photo { break-inside: avoid; }
+  .report-photo img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; display: block; }
+  .report-photo p { font-size: 10px; margin: 3px 0 0; color: #57534e; line-height: 1.4; }
   @media print {
     body { background: white; padding: 0; }
     .app { border: none; border-radius: 0; max-width: 100%; }
@@ -375,6 +403,7 @@ let state = {
   screen: "onboarding", trackId: null, checked: {}, customText: {}, bp: {sys:"", dia:""}, level: {}, recDate: "", dirty: false, profileDraft: null, backupMsg: "", backupCode: "", restoreText: "", restoreArmed: false, crisisNote: null, saveMsg: "", profileMsg: "",
   historyView: "list", calYear: new Date().getFullYear(), calMonth: new Date().getMonth(), calSelected: todayStr(),
   reportRange: null, rangeStart: "", rangeEnd: "", checkupDate: "",
+  photoView: null, photoDelArmed: false, photoMsg: "",
 };
 
 // 한국 시간(기기 시간) 기준 날짜 — 예전엔 세계표준시 기준이라 오전 9시 전 기록이 전날로 저장됐음
@@ -525,14 +554,144 @@ function symptomStreaks() {
   return out.sort((a,b) => b.days - a.days);
 }
 
+// ---------------- 사진 ----------------
+// 사진은 크기가 커서 localStorage 대신 이 기기의 IndexedDB에 저장 (밖으로 보내지 않음)
+let PHOTOS = []; // { id, track, date, memo, src(jpeg dataURL), at }
+function photoStore(mode, fn) {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open("bodysign_photos", 1);
+    req.onupgradeneeded = () => req.result.createObjectStore("photos", { keyPath: "id" });
+    req.onerror = () => reject(req.error);
+    req.onsuccess = () => {
+      const tx = req.result.transaction("photos", mode);
+      const r = fn(tx.objectStore("photos"));
+      tx.oncomplete = () => resolve(r && "result" in r ? r.result : undefined);
+      tx.onerror = () => reject(tx.error);
+    };
+  });
+}
+function loadPhotos() { return photoStore("readonly", st => st.getAll()).then(list => { PHOTOS = list || []; }).catch(() => {}); }
+function savePhoto(p) { PHOTOS = PHOTOS.filter(x => x.id !== p.id).concat([p]); return photoStore("readwrite", st => st.put(p)).catch(() => {}); }
+function deletePhoto(id) { PHOTOS = PHOTOS.filter(x => x.id !== id); return photoStore("readwrite", st => st.delete(id)).catch(() => {}); }
+function replaceAllPhotos(list) {
+  PHOTOS = list.slice();
+  return photoStore("readwrite", st => { st.clear(); list.forEach(p => st.put(p)); }).catch(() => {});
+}
+function photosOf(date) {
+  return PHOTOS.filter(p => p.track === state.trackId && (!date || p.date === date)).sort((a, b) => a.at - b.at);
+}
+// 폰 사진은 커서 긴 변 1280px JPEG로 줄여서 저장
+function shrinkImage(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 1280 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL("image/jpeg", 0.8));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("이미지를 열 수 없어요")); };
+    img.src = url;
+  });
+}
+function addPhotoFiles(files, date) {
+  if (!files.length) return;
+  state.photoMsg = "사진을 넣는 중이에요…"; render();
+  let firstId = null, failed = 0, chain = Promise.resolve();
+  files.forEach((f, i) => {
+    chain = chain.then(() => shrinkImage(f)).then(src => {
+      const p = { id: "p" + Date.now() + "_" + i, track: state.trackId, date, memo: "", src, at: Date.now() + i };
+      if (!firstId) firstId = p.id;
+      return savePhoto(p);
+    }).catch(() => { failed++; });
+  });
+  chain.then(() => {
+    state.photoMsg = failed ? "사진 " + failed + "장을 넣지 못했어요." : "";
+    // 한 장이면 바로 크게 띄워서 메모를 적게 해요
+    if (firstId && files.length === 1) { state.photoView = firstId; state.photoDelArmed = false; }
+    render();
+  });
+}
+function photoThumb(p) {
+  return `<button class="photo-thumb" data-photo-open="${p.id}"><img src="${p.src}" alt="">${p.memo ? `<span class="pm">${esc(p.memo)}</span>` : ''}</button>`;
+}
+function renderPhotoBox(date, opts) {
+  opts = opts || {};
+  const list = photosOf(date);
+  return `<div class="photo-box no-print">
+    <p class="photo-title">📷 ${opts.title || '사진으로 남기기'}</p>
+    <p class="photo-sub">${opts.sub || '멍, 발진, 상처, 토한 것처럼 말로 설명하기 어려운 건 사진 한 장이 더 정확해요.'}</p>
+    <div class="photo-btns">
+      <label class="photo-add main">📸 사진 찍기<input type="file" accept="image/*" capture="environment" data-photo-date="${date}" hidden></label>
+      <label class="photo-add">🖼️ 앨범에서<input type="file" accept="image/*" multiple data-photo-date="${date}" hidden></label>
+    </div>
+    ${state.photoMsg ? `<p class="photo-sub" style="margin:8px 0 0;">${esc(state.photoMsg)}</p>` : ''}
+    ${list.length && !opts.hideGrid ? `<div class="photo-grid">${list.map(photoThumb).join("")}</div>` : ''}
+  </div>`;
+}
+function renderPhotoGallery() {
+  const all = photosOf(null);
+  let html = renderPhotoBox(todayStr(), { hideGrid: true, title: '오늘 사진 추가', sub: '지난 날짜 사진은 📅 달력에서 그날을 눌러 넣을 수 있어요.' });
+  if (!all.length) return html + `<p class="empty">아직 사진이 없어요. 증상이 눈에 보이면 찍어두세요. 병원에서 "언제부터 이랬어요?"에 바로 보여줄 수 있어요.</p>`;
+  const dates = [...new Set(all.map(p => p.date))].sort().reverse();
+  dates.forEach(d => {
+    const list = all.filter(p => p.date === d);
+    html += `<p class="photo-day">📅 ${formatDate(d)}${d === todayStr() ? ' (오늘)' : ''} · ${list.length}장</p><div class="photo-grid">${list.map(photoThumb).join("")}</div>`;
+  });
+  return html;
+}
+function renderPhotoViewer() {
+  const p = PHOTOS.find(x => x.id === state.photoView);
+  if (!p) { state.photoView = null; return ""; }
+  return `<div class="photo-viewer no-print">
+    <div class="pv-top"><span>${formatDate(p.date)} 사진</span><button id="pv-close" aria-label="닫기">✕</button></div>
+    <img src="${p.src}" alt="">
+    <input type="text" id="pv-memo" placeholder="어디가 어떤지 한 줄 메모 (예: 왼쪽 정강이 멍)" value="${esc(p.memo)}">
+    <div class="pv-btns">
+      <button id="pv-del" class="${state.photoDelArmed ? 'warn' : ''}">${state.photoDelArmed ? '한 번 더 누르면 삭제' : '🗑️ 삭제'}</button>
+      <button id="pv-done" class="dark">완료</button>
+    </div>
+  </div>`;
+}
+function attachPhotoViewerEvents() {
+  const p = PHOTOS.find(x => x.id === state.photoView);
+  const memo = document.getElementById("pv-memo");
+  const keepMemo = () => { if (p && memo && memo.value.trim() !== p.memo) { p.memo = memo.value.trim(); savePhoto(p); } };
+  const close = () => { keepMemo(); state.photoView = null; state.photoDelArmed = false; render(); };
+  document.getElementById("pv-close").addEventListener("click", close);
+  document.getElementById("pv-done").addEventListener("click", close);
+  if (memo) memo.addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) close(); });
+  document.getElementById("pv-del").addEventListener("click", () => {
+    keepMemo();
+    if (!state.photoDelArmed) { state.photoDelArmed = true; render(); return; }
+    deletePhoto(p.id); state.photoView = null; state.photoDelArmed = false; render();
+  });
+}
+function attachPhotoEvents() {
+  document.querySelectorAll("input[data-photo-date]").forEach(inp => inp.addEventListener("change", () => {
+    const files = [...(inp.files || [])];
+    const d = inp.dataset.photoDate;
+    inp.value = "";
+    addPhotoFiles(files, d);
+  }));
+  document.querySelectorAll("[data-photo-open]").forEach(b => b.addEventListener("click", () => {
+    state.photoView = b.dataset.photoOpen; state.photoDelArmed = false; render();
+  }));
+}
+
 // ---------------- 백업·복원 ----------------
-function collectBackup() {
+function collectBackup(withPhotos) {
   const data = {};
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
     if (k && k.startsWith("bodysign_")) data[k] = localStorage.getItem(k);
   }
-  return { app: "body-sign", version: 1, exportedAt: new Date().toISOString(), data };
+  const out = { app: "body-sign", version: 1, exportedAt: new Date().toISOString(), data };
+  if (withPhotos) out.photos = PHOTOS;
+  return out;
 }
 function backupCode() {
   const json = JSON.stringify(collectBackup());
@@ -553,10 +712,12 @@ function restoreBackup(obj) {
   for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("bodysign_")) old.push(k); }
   old.forEach(k => localStorage.removeItem(k));
   Object.entries(obj.data).forEach(([k, v]) => { if (k.startsWith("bodysign_")) localStorage.setItem(k, v); });
+  // 백업 파일에 사진이 있으면 사진도 바꿔요 (백업 코드에는 사진이 없어서 지금 사진을 그대로 둬요)
+  if (Array.isArray(obj.photos)) replaceAllPhotos(obj.photos.filter(p => p && p.id && typeof p.src === "string" && p.src.startsWith("data:image/")));
 }
 function downloadBackup() {
   try {
-    const blob = new Blob([JSON.stringify(collectBackup(), null, 1)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify(collectBackup(true), null, 1)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = `bodysign-backup-${todayStr()}.json`;
@@ -610,6 +771,13 @@ function goHome() { state.screen = "onboarding"; state.trackId = null; render();
 // 렌더링
 // ---------------------------------------------------------------------
 function render() {
+  renderMain();
+  if (state.photoView && state.screen !== "onboarding") {
+    const v = renderPhotoViewer();
+    if (v) { document.getElementById("app").insertAdjacentHTML("beforeend", v); attachPhotoViewerEvents(); }
+  }
+}
+function renderMain() {
   const app = document.getElementById("app");
   if (state.screen === "onboarding") { app.innerHTML = renderOnboarding(); attachOnboardEvents(); return; }
 
@@ -746,6 +914,7 @@ function renderChecklist(track) {
   });
   const checkedCount = Object.values(state.checked).filter(Boolean).length;
   html += `
+    ${renderPhotoBox(state.recDate)}
     <button class="save-btn" id="btn-save" style="background:${track.color}">${dayWord} 기록 저장 ${checkedCount>0 ? `(${checkedCount})` : ''}</button>
     ${state.saveMsg ? `<p class="save-msg">${state.saveMsg}</p>` : ''}
     ${renderFinder(track)}
@@ -810,9 +979,12 @@ function renderHistory(track) {
     <div class="view-toggle">
       <button data-view="list" class="${state.historyView==='list'?'active':''}">📋 리스트</button>
       <button data-view="calendar" class="${state.historyView==='calendar'?'active':''}">📅 달력</button>
+      <button data-view="photos" class="${state.historyView==='photos'?'active':''}">📷 사진${photosOf(null).length ? ` ${photosOf(null).length}` : ''}</button>
     </div>`;
 
-  if (state.historyView === "calendar") {
+  if (state.historyView === "photos") {
+    html += renderPhotoGallery();
+  } else if (state.historyView === "calendar") {
     html += renderCalendarBlock(track, entries);
   } else {
     const counts = {}; track.categories.forEach(c => counts[c.name] = 0);
@@ -838,15 +1010,17 @@ function renderHistory(track) {
     // 증상 기록이 있는 날 + '이날 있었던 일'만 적은 날을 모두 합쳐서 최신순으로
     const events = getEvents();
     const entryByDate = {}; entries.forEach(e => entryByDate[e.date] = e);
-    const dates = [...new Set([...entries.map(e => e.date), ...events.map(ev => ev.date)])].sort().reverse().slice(0, 14);
+    const dates = [...new Set([...entries.map(e => e.date), ...events.map(ev => ev.date), ...photosOf(null).map(ph => ph.date)])].sort().reverse().slice(0, 14);
     if (dates.length === 0) html += `<p class="empty">아직 기록이 없어요.</p>`;
     dates.forEach(date => {
       const rec = dayRecord(track, entryByDate[date], events.filter(ev => ev.date === date));
       html += `<div class="history-card"><p class="history-date">📅 ${formatDate(date)}</p>`;
-      if (!rec.symptoms.length && !rec.bp && !rec.events.length) html += `<p style="font-size:11px;color:#d6d3d1;margin:0;">체크된 항목 없음</p>`;
+      const dayPhotos = photosOf(date);
+      if (!rec.symptoms.length && !rec.bp && !rec.events.length && !dayPhotos.length) html += `<p style="font-size:11px;color:#d6d3d1;margin:0;">체크된 항목 없음</p>`;
       if (rec.bp) html += `<span class="chip" style="background:#ffe4e6; color:#9f1239; font-weight:600;">🩸 ${esc(rec.bp.sys)}/${esc(rec.bp.dia)}</span>`;
       rec.symptoms.forEach(s => html += `<span class="chip" style="background:${catColor(track,s.cat)}1f; color:#292524; border-left:3px solid ${catColor(track,s.cat)}; border-radius:6px;">${s.custom ? '✏️ ' : ''}${esc(s.item)}${s.level ? ` <b>·${LEVELS[s.level]}</b>` : ''}</span>`);
       rec.events.forEach(ev => html += `<span class="cal-event-tag">🏷️ ${esc(ev.label)}</span>`);
+      if (dayPhotos.length) html += `<div class="photo-strip">${dayPhotos.slice(0, 5).map(photoThumb).join("")}</div>`;
       html += `</div>`;
     });
   }
@@ -882,6 +1056,8 @@ function renderCalendarBlock(track, entries) {
     const rec = dayRecord(track, entryByDate[dateStr], events.filter(ev => ev.date === dateStr));
     // 칸에 들어갈 글자: 혈압 → 있었던 일 → 증상 순
     const labels = [];
+    const nPh = photosOf(dateStr).length;
+    if (nPh) labels.push(`<span class="cal-label ph">📷 ${nPh}</span>`);
     if (rec.bp) labels.push(`<span class="cal-label bp">${esc(rec.bp.sys)}/${esc(rec.bp.dia)}</span>`);
     rec.events.forEach(ev => labels.push(`<span class="cal-label ev">${esc(ev.label)}</span>`));
     rec.symptoms.forEach(s => {
@@ -904,7 +1080,7 @@ function renderCalendarBlock(track, entries) {
 
   html += `<div class="cal-detail">
     <p class="cal-detail-date">${formatDate(sel)}${sel===todayStr()?' (오늘)':''}</p>`;
-  if (!selRec.symptoms.length && !selRec.events.length && !selRec.bp) {
+  if (!selRec.symptoms.length && !selRec.events.length && !selRec.bp && !photosOf(sel).length) {
     html += `<p style="font-size:11px; color:#d6d3d1; margin:0;">기록이 없어요.</p>`;
   } else {
     if (selRec.bp) html += `<div class="cal-detail-row" style="color:#9f1239; font-weight:600;">🩸 혈압 ${esc(selRec.bp.sys)}/${esc(selRec.bp.dia)} mmHg</div>`;
@@ -921,6 +1097,7 @@ function renderCalendarBlock(track, entries) {
       <input type="text" id="event-input" placeholder="이날 있었던 일 (여행, 예방접종 등)">
       <button id="btn-add-event">추가</button>
     </div>
+    ${sel <= todayStr() ? renderPhotoBox(sel, { title: '이날 사진' }) : ''}
   </div>`;
 
   // 기간 리포트
@@ -1042,6 +1219,7 @@ function renderBackup() {
         <button class="bk-btn dark" id="btn-bk-file">💾 백업 파일 저장</button>
         <button class="bk-btn" id="btn-bk-code">📋 백업 코드 복사</button>
       </div>
+      ${PHOTOS.length ? `<p class="bk-sub" style="margin-top:6px;">📷 사진은 백업 파일에만 들어가요. 백업 코드에는 글자 기록만 담겨요.</p>` : ''}
       ${state.backupCode ? `<textarea id="bk-code-out" readonly>${esc(state.backupCode)}</textarea>` : ''}
       ${m ? `<p class="bk-msg ${state.backupErr ? 'err' : ''}">${esc(m)}</p>` : ''}
       <p class="bk-title" style="margin-top:14px;">📂 백업 불러오기</p>
@@ -1204,7 +1382,12 @@ function renderReport(track) {
     html += `<p style="font-size:11px; color:#a8a29e; margin:6px 0 2px;">${shortDate(date, true)}</p><p style="font-size:12px; margin:0 0 6px;">${parts.join(", ")}</p>`;
   });
   if (!logCount) html += `<p style="font-size:12px; color:#a8a29e; line-height:1.6;">기록이 없어요.<br><span class="no-print" style="font-size:11px;">※ 기록은 기록한 브라우저 안에만 저장돼요. 다른 앱(카톡·토스·다른 인터넷 앱)에서 기록하셨다면 그 앱에서 열어 확인하거나, 프로필 → 백업으로 옮겨주세요.</span></p>`;
-  html += `</div>
+  html += `</div>`;
+  const repPhotos = photosOf(null).filter(ph => !(range && range.start) || (ph.date >= range.start && ph.date <= range.end)).sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : a.at - b.at);
+  if (repPhotos.length) {
+    html += `<div class="report-section"><p class="field-label">사진 기록 (${repPhotos.length}장)</p><div class="report-photos">${repPhotos.map(ph => `<div class="report-photo"><img src="${ph.src}" alt=""><p><b>${shortDate(ph.date, true)}</b>${ph.memo ? ` · ${esc(ph.memo)}` : ''}</p></div>`).join("")}</div></div>`;
+  }
+  html += `
       <p style="font-size:10px; color:#d6d3d1; line-height:1.6;">본 자료는 사용자가 직접 기록한 자기보고 데이터이며, 의학적 진단을 대체하지 않습니다. 참고용 진료 보조 자료로만 활용해주세요.</p>
     </div>`;
   return html;
@@ -1214,6 +1397,7 @@ function renderReport(track) {
 // 이벤트 연결
 // ---------------------------------------------------------------------
 function attachCommonEvents() {
+  attachPhotoEvents();
   const back = document.getElementById("btn-back"); if (back) back.addEventListener("click", goHome);
   const backReport = document.getElementById("btn-back-report"); if (backReport) backReport.addEventListener("click", () => { state.reportRange = null; setScreen("history"); });
   const backCheckup = document.getElementById("btn-back-checkup"); if (backCheckup) backCheckup.addEventListener("click", () => setScreen("profile"));
@@ -1373,6 +1557,7 @@ function attachCommonEvents() {
 }
 
 render();
+loadPhotos().then(render);
 </script>
 </body>
 </html>

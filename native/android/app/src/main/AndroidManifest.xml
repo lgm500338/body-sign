@@ -29,6 +29,13 @@
         </provider>
     </application>
 
+    <!-- 사진 찍기: 웹의 "사진 찍기" 버튼이 카메라 앱을 열 수 있게 (카메라 권한은 필요 없음) -->
+    <queries>
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+    </queries>
+
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />

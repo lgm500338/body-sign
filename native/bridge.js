@@ -1,5 +1,5 @@
 // 구글 플레이 앱(Capacitor) 전용 연결. 웹(body-sign.vercel.app)에서는 아무것도 안 해요.
-// - 뒤로가기 버튼: 화면의 ‹ 버튼을 누른 것처럼, 첫 화면이면 앱 종료
+// - 뒤로가기 버튼: 사진 크게 보기를 닫거나 화면의 ‹ 버튼을 누른 것처럼, 첫 화면이면 앱 종료
 // - 백업 파일 저장: 공유 창을 열어 드라이브·카카오톡 등에 저장
 // - 백업 코드 복사: 앱 클립보드 사용
 // - 인쇄/PDF: 안드로이드 인쇄 화면(“PDF로 저장” 포함)
@@ -10,7 +10,7 @@
 
   // 뒤로가기
   if (P.App) P.App.addListener("backButton", function () {
-    var b = document.getElementById("btn-back-checkup") || document.getElementById("btn-back");
+    var b = document.getElementById("pv-close") || document.getElementById("btn-back-report") || document.getElementById("btn-back-checkup") || document.getElementById("btn-back");
     if (b) b.click(); else P.App.exitApp();
   });
 
