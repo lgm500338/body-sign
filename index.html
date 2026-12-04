@@ -623,7 +623,7 @@ function renderPhotoBox(date, opts) {
   const list = photosOf(date);
   return `<div class="photo-box no-print">
     <p class="photo-title">📷 ${opts.title || '사진으로 남기기'}</p>
-    <p class="photo-sub">${opts.sub || '멍, 발진, 상처, 토한 것처럼 말로 설명하기 어려운 건 사진 한 장이 더 정확해요.'}</p>
+    <p class="photo-sub">${opts.sub || (opts.compact ? '멍, 발진, 토한 것은 사진이 더 정확해요.' : '멍, 발진, 상처, 토한 것처럼 말로 설명하기 어려운 건 사진 한 장이 더 정확해요.')}</p>
     <div class="photo-btns">
       <label class="photo-add main">📸 사진 찍기<input type="file" accept="image/*" capture="environment" data-photo-date="${date}" hidden></label>
       <label class="photo-add">🖼️ 앨범에서<input type="file" accept="image/*" multiple data-photo-date="${date}" hidden></label>
@@ -827,7 +827,10 @@ function renderHeader(track) {
         <p class="title">바디시그널 · ${track.label}</p>
         <p class="date">${formatDate(todayStr())}</p>
       </div>
-      <button class="profile-btn ${state.screen==='profile'?'active':''}" id="btn-profile" style="background:${track.bg}; color:${track.color};">👤 프로필</button>
+      <div style="display:flex; gap:4px;">
+        <button class="profile-btn ${state.screen==='history'&&state.historyView==='photos'?'active':''}" id="btn-photos" style="background:${track.bg}; color:${track.color};">📷 사진</button>
+        <button class="profile-btn ${state.screen==='profile'?'active':''}" id="btn-profile" style="background:${track.bg}; color:${track.color};">👤 프로필</button>
+      </div>
     </div>`;
 }
 function renderTabs() {
@@ -861,6 +864,7 @@ function renderChecklist(track) {
   if (!isToday) html += `<div class="past-note">✏️ ${dayWord} 기록을 ${getEntries().some(e=>e.date===state.recDate) ? '수정' : '추가'}하고 있어요.</div>`;
   if (state.crisisNote) html += `<div class="crisis-note">${state.crisisNote}</div>`;
   if (isToday) html += renderNudge(track);
+  html += renderPhotoBox(state.recDate, { compact: true });
 
   const lastYear = isToday ? findLastYearEntry() : null;
   if (lastYear) {
@@ -914,7 +918,6 @@ function renderChecklist(track) {
   });
   const checkedCount = Object.values(state.checked).filter(Boolean).length;
   html += `
-    ${renderPhotoBox(state.recDate)}
     <button class="save-btn" id="btn-save" style="background:${track.color}">${dayWord} 기록 저장 ${checkedCount>0 ? `(${checkedCount})` : ''}</button>
     ${state.saveMsg ? `<p class="save-msg">${state.saveMsg}</p>` : ''}
     ${renderFinder(track)}
@@ -1398,6 +1401,8 @@ function renderReport(track) {
 // ---------------------------------------------------------------------
 function attachCommonEvents() {
   attachPhotoEvents();
+  const photosBtn = document.getElementById("btn-photos");
+  if (photosBtn) photosBtn.addEventListener("click", () => { state.historyView = "photos"; setScreen("history"); });
   const back = document.getElementById("btn-back"); if (back) back.addEventListener("click", goHome);
   const backReport = document.getElementById("btn-back-report"); if (backReport) backReport.addEventListener("click", () => { state.reportRange = null; setScreen("history"); });
   const backCheckup = document.getElementById("btn-back-checkup"); if (backCheckup) backCheckup.addEventListener("click", () => setScreen("profile"));
