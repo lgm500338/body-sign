@@ -1,0 +1,39 @@
+// 구글 플레이 앱(Capacitor) 전용 연결. 웹(body-sign.vercel.app)에서는 아무것도 안 해요.
+// - 뒤로가기 버튼: 사진 크게 보기를 닫거나 화면의 ‹ 버튼을 누른 것처럼, 첫 화면이면 앱 종료
+// - 백업 파일 저장: 공유 창을 열어 드라이브·카카오톡 등에 저장
+// - 백업 코드 복사: 앱 클립보드 사용
+// - 인쇄/PDF: 안드로이드 인쇄 화면(“PDF로 저장” 포함)
+(function () {
+  var C = window.Capacitor;
+  if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;
+  var P = C.Plugins;
+
+  // 뒤로가기
+  if (P.App) P.App.addListener("backButton", function () {
+    var b = document.getElementById("pv-close") || document.getElementById("btn-back-report") || document.getElementById("btn-back-checkup") || document.getElementById("btn-back");
+    if (b) b.click(); else P.App.exitApp();
+  });
+
+  // 복사
+  if (P.Clipboard && navigator.clipboard) {
+    try {
+      navigator.clipboard.writeText = function (t) { return P.Clipboard.write({ string: String(t) }); };
+    } catch (e) {}
+  }
+
+  // 인쇄
+  if (P.Printer) window.print = function () { P.Printer.print({ name: "바디시그널" }).catch(function () {}); };
+
+  // 백업 파일(다운로드 링크) → 파일로 만들어 공유 창 열기
+  var click = HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click = function () {
+    var a = this;
+    if (!(a.download && /^blob:/.test(a.href) && P.Filesystem && P.Share)) return click.apply(a, arguments);
+    var name = a.download, href = a.href;
+    fetch(href).then(function (r) { return r.text(); }).then(function (text) {
+      return P.Filesystem.writeFile({ path: name, data: text, directory: "CACHE", encoding: "utf8" });
+    }).then(function (res) {
+      return P.Share.share({ title: name, files: [res.uri], dialogTitle: "백업 파일 저장할 곳 고르기" });
+    }).catch(function () {});
+  };
+})();
