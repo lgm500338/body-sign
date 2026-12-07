@@ -1,0 +1,34 @@
+오늘 기록 저장 ({0}) ¦ Save today ({0}) ¦ 今日の記録を保存 ({0}) ¦ 儲存今天的紀錄 ({0}) ¦ Heute speichern ({0}) ¦ Salvar hoje ({0}) ¦ Simpan hari ini ({0}) ¦ Guardar hoy ({0}) ¦ Enregistrer aujourd'hui ({0}) ¦ Сохранить сегодня ({0})
+{0} 기록 저장 ({1}) ¦ Save {0} ({1}) ¦ {0}の記録を保存 ({1}) ¦ 儲存 {0} 的紀錄 ({1}) ¦ {0} speichern ({1}) ¦ Salvar {0} ({1}) ¦ Simpan {0} ({1}) ¦ Guardar {0} ({1}) ¦ Enregistrer le {0} ({1}) ¦ Сохранить {0} ({1})
+{0} 기록 저장 ¦ Save {0} ¦ {0}の記録を保存 ¦ 儲存 {0} 的紀錄 ¦ {0} speichern ¦ Salvar {0} ¦ Simpan {0} ¦ Guardar {0} ¦ Enregistrer le {0} ¦ Сохранить {0}
+{0} 기록을 수정하고 있어요. ¦ You're editing the record for {0}. ¦ {0}の記録を編集しています。 ¦ 正在修改 {0} 的紀錄。 ¦ Du bearbeitest den Eintrag vom {0}. ¦ Você está editando o registro de {0}. ¦ Anda sedang mengubah catatan {0}. ¦ Estás editando el registro del {0}. ¦ Vous modifiez le relevé du {0} ¦ Вы редактируете запись за {0}.
+{0} 기록을 추가하고 있어요. ¦ You're adding a record for {0}. ¦ {0}の記録を追加しています。 ¦ 正在新增 {0} 的紀錄。 ¦ Du fügst einen Eintrag für den {0} hinzu. ¦ Você está adicionando um registro para {0}. ¦ Anda sedang menambah catatan {0}. ¦ Estás añadiendo un registro del {0}. ¦ Vous ajoutez un relevé pour le {0} ¦ Вы добавляете запись за {0}.
+{0} 기록이 저장됐어요. ¦ Record for {0} saved. ¦ {0}の記録を保存しました。 ¦ 已儲存 {0} 的紀錄。 ¦ Eintrag vom {0} gespeichert. ¦ Registro de {0} salvo. ¦ Catatan {0} tersimpan. ¦ Registro del {0} guardado. ¦ Relevé du {0} enregistré. ¦ Запись за {0} сохранена.
+{0}일째 힘든 날이 이어지고 있어요. ¦ Hard days, {0} days in a row. ¦ つらい日が{0}日続いています。 ¦ 難熬的日子已經連續 {0} 天了。 ¦ Schon {0} Tage in Folge ein schwerer Tag. ¦ Já são {0} dias seguidos difíceis. ¦ Sudah {0} hari berturut-turut terasa berat. ¦ Llevas {0} días seguidos pasándolo mal. ¦ Cela fait {0} jours de suite que c'est difficile. ¦ Тяжёлые дни идут уже {0} дн. подряд.
+'{0}' 파일을 불러왔어요. 아래 복원하기를 눌러주세요. ¦ Loaded '{0}'. Tap Restore below. ¦ 「{0}」を読み込みました。下の「復元する」を押してください。 ¦ 已載入「{0}」。請按下方的「還原」。 ¦ „{0}“ geladen. Tippe unten auf Wiederherstellen. ¦ '{0}' carregado. Toque em Restaurar abaixo. ¦ '{0}' dimuat. Ketuk Pulihkan di bawah. ¦ Se cargó '{0}'. Toca Restaurar abajo. ¦ « {0} » chargé. Appuyez sur Restaurer ci-dessous. ¦ Файл «{0}» загружен. Нажмите «Восстановить» ниже.
+사진 {0}장을 넣지 못했어요. ¦ Couldn't add {0} photo(s). ¦ 写真{0}枚を追加できませんでした。 ¦ 有 {0} 張照片無法加入。 ¦ {0} Foto(s) konnten nicht hinzugefügt werden. ¦ Não foi possível adicionar {0} foto(s). ¦ {0} foto gagal ditambahkan. ¦ No se pudieron añadir {0} foto(s). ¦ Impossible d'ajouter {0} photo(s). ¦ Не удалось добавить фото: {0}.
+최근 기록 요약 (총 {0}회 체크) ¦ Recent summary ({0} checks in total) ¦ 最近の記録まとめ (計{0}回チェック) ¦ 近期紀錄摘要 (共勾選 {0} 次) ¦ Letzte Übersicht (insgesamt {0} Häkchen) ¦ Resumo recente ({0} marcações no total) ¦ Ringkasan terbaru (total {0} centang) ¦ Resumen reciente ({0} marcas en total) ¦ Résumé récent ({0} cases cochées au total) ¦ Недавняя сводка (всего отметок: {0})
+기록한 날 {0}일 ¦ {0} days recorded ¦ 記録した日 {0}日 ¦ 記錄天數 {0} 天 ¦ {0} Tage erfasst ¦ {0} dias registrados ¦ {0} hari tercatat ¦ {0} días registrados ¦ {0} jours notés ¦ дней с записями: {0}
+{0} 이상 {1}회 ¦ {0} or higher: {1}× ¦ {0}以上 {1}回 ¦ {0} 以上 {1} 次 ¦ {0} oder höher: {1}× ¦ {0} ou mais: {1}× ¦ {0} ke atas: {1}× ¦ {0} o más: {1} veces ¦ {0} ou plus : {1} fois ¦ {0} и выше: {1} раз
+{0}일째 ¦ {0} days ¦ {0}日 ¦ {0} 天 ¦ {0} Tage ¦ {0} dias ¦ {0} hari ¦ {0} días ¦ {0} jours ¦ {0} дн.
+{0}일 ¦ {0} days ¦ {0}日 ¦ {0} 天 ¦ {0} Tage ¦ {0} dias ¦ {0} hari ¦ {0} días ¦ {0} jours ¦ {0} дн.
+1일 ¦ 1 day ¦ 1日 ¦ 1 天 ¦ 1 Tag ¦ 1 dia ¦ 1 hari ¦ 1 día ¦ 1 jour ¦ 1 дн.
+{0}회 ¦ {0}× ¦ {0}回 ¦ {0} 次 ¦ {0}× ¦ {0}× ¦ {0}× ¦ {0} veces ¦ {0} fois ¦ {0} раз
+1회 ¦ 1× ¦ 1回 ¦ 1 次 ¦ 1× ¦ 1× ¦ 1× ¦ 1 vez ¦ 1 fois ¦ 1 раз
+{0}개 ¦ {0} ¦ {0}件 ¦ {0} 項 ¦ {0} ¦ {0} ¦ {0} ¦ {0} ¦ {0} ¦ {0}
+{0}장 ¦ {0} photos ¦ {0}枚 ¦ {0} 張 ¦ {0} Fotos ¦ {0} fotos ¦ {0} foto ¦ {0} fotos ¦ {0} photos ¦ {0} фото
+1장 ¦ 1 photo ¦ 1枚 ¦ 1 張 ¦ 1 Foto ¦ 1 foto ¦ 1 foto ¦ 1 foto ¦ 1 photo ¦ 1 фото
+사진 {0} ¦ Photos {0} ¦ 写真 {0} ¦ 照片 {0} ¦ Fotos {0} ¦ Fotos {0} ¦ Foto {0} ¦ Fotos {0} ¦ Photos {0} ¦ Фото {0}
+근처 {0} ¦ {0} nearby ¦ 近くの{0} ¦ 附近的{0} ¦ {0} in der Nähe ¦ {0} perto de mim ¦ {0} terdekat ¦ {0} cerca ¦ {0} à proximité ¦ {0} рядом
+{0} 찾기 ¦ Find {0} ¦ {0}を探す ¦ 尋找{0} ¦ {0} finden ¦ Buscar {0} ¦ Cari {0} ¦ Buscar {0} ¦ Trouver : {0} ¦ Найти: {0}
+{0} 트랙 ¦ {0} ¦ {0} ¦ {0} ¦ {0} ¦ {0} ¦ {0} ¦ {0} ¦ {0} ¦ {0}
+{0} 혈압 ¦ Blood pressure ({0}) ¦ {0}の血圧 ¦ {0} 的血壓 ¦ Blutdruck ({0}) ¦ Pressão arterial ({0}) ¦ Tekanan darah {0} ¦ Presión arterial ({0}) ¦ Tension ({0}) ¦ Давление ({0})
+{0} 사진 ¦ Photos · {0} ¦ {0}の写真 ¦ {0} 的照片 ¦ Fotos · {0} ¦ Fotos · {0} ¦ Foto {0} ¦ Fotos · {0} ¦ Photos · {0} ¦ Фото · {0}
+{0} 백업 ¦ backup from {0} ¦ {0}のバックアップ ¦ {0} 的備份 ¦ Sicherung vom {0} ¦ backup de {0} ¦ cadangan {0} ¦ copia del {0} ¦ sauvegarde du {0} ¦ копия от {0}
+평균 {0} ¦ Average {0} ¦ 平均 {0} ¦ 平均 {0} ¦ Durchschnitt {0} ¦ Média {0} ¦ Rata-rata {0} ¦ Promedio {0} ¦ Moyenne {0} ¦ Среднее {0}
+최고 {0} ¦ Highest {0} ¦ 最高 {0} ¦ 最高 {0} ¦ Höchstwert {0} ¦ Máxima {0} ¦ Tertinggi {0} ¦ Máxima {0} ¦ Max {0} ¦ Макс. {0}
+최저 {0} ¦ Lowest {0} ¦ 最低 {0} ¦ 最低 {0} ¦ Tiefstwert {0} ¦ Mínima {0} ¦ Terendah {0} ¦ Mínima {0} ¦ Min {0} ¦ Мин. {0}
+혈압 {0} ¦ BP {0} ¦ 血圧 {0} ¦ 血壓 {0} ¦ RR {0} ¦ PA {0} ¦ Tensi {0} ¦ PA {0} ¦ TA {0} ¦ АД {0}
+강도 {0} ¦ Severity {0} ¦ 程度 {0} ¦ 程度 {0} ¦ Stärke {0} ¦ Intensidade {0} ¦ Tingkat {0} ¦ Intensidad {0} ¦ Intensité {0} ¦ Сила {0}
+{0} 증상이 {1} 이어지고 있어요. ¦ {0} has lasted {1} in a row. ¦ {0}が{1}続いています。 ¦ {0}已經連續 {1} 了。 ¦ {0}: schon {1} in Folge. ¦ {0} há {1} seguidos. ¦ {0} sudah berlangsung {1} berturut-turut. ¦ {0} lleva {1} seguidos. ¦ {0} dure depuis {1} d'affilée. ¦ {0} держится уже {1} подряд.
+<b>작년 오늘</b>엔 "{0}"를 체크하셨어요. ¦ <b>On this day last year</b> you checked "{0}". ¦ <b>去年の今日</b>は「{0}」をチェックしていました。 ¦ <b>去年的今天</b>你勾選了「{0}」。 ¦ <b>Heute vor einem Jahr</b> hast du „{0}“ angekreuzt. ¦ <b>Neste dia, no ano passado</b>, você marcou "{0}". ¦ <b>Hari ini tahun lalu</b> Anda mencentang "{0}". ¦ <b>Este día el año pasado</b> marcaste "{0}". ¦ <b>Ce jour l'an dernier</b>, vous aviez coché « {0} ». ¦ <b>В этот день год назад</b> вы отметили «{0}».

@@ -1,0 +1,84 @@
+수면 ¦ Sleep ¦ 睡眠 ¦ 睡眠 ¦ Schlaf ¦ Sono ¦ Tidur ¦ Sueño ¦ Sommeil ¦ Сон
+배변·배뇨 ¦ Stool & urine ¦ 排便・排尿 ¦ 排便・排尿 ¦ Stuhl & Urin ¦ Fezes e urina ¦ BAB & BAK ¦ Heces y orina ¦ Selles et urine ¦ Стул и мочеиспускание
+식욕·수유 ¦ Appetite & feeding ¦ 食欲・授乳 ¦ 食慾・餵奶 ¦ Appetit & Füttern ¦ Apetite e mamada ¦ Nafsu makan & menyusu ¦ Apetito y tomas ¦ Appétit et repas ¦ Аппетит и кормление
+피부 ¦ Skin ¦ 皮膚 ¦ 皮膚 ¦ Haut ¦ Pele ¦ Kulit ¦ Piel ¦ Peau ¦ Кожа
+정서·행동 ¦ Mood & behavior ¦ 情緒・行動 ¦ 情緒・行為 ¦ Stimmung & Verhalten ¦ Humor e comportamento ¦ Emosi & perilaku ¦ Ánimo y conducta ¦ Humeur et comportement ¦ Настроение и поведение
+밤에 자주 깬다 ¦ Wakes up often at night ¦ 夜によく起きる ¦ 晚上常醒來 ¦ Wacht nachts oft auf ¦ Acorda muito à noite ¦ Sering terbangun malam hari ¦ Se despierta a menudo por la noche ¦ Se réveille souvent la nuit ¦ Часто просыпается ночью
+밤에 경기(놀람)를 한다 ¦ Startles or cries out in sleep ¦ 夜にびくっと驚いて起きる ¦ 晚上睡覺會驚醒 ¦ Schreckt nachts auf ¦ Acorda assustado à noite ¦ Kaget/terkejut saat tidur malam ¦ Se sobresalta por la noche ¦ Sursaute la nuit ¦ Вздрагивает во сне
+낮잠을 안 자려 한다 ¦ Refuses naps ¦ 昼寝を嫌がる ¦ 不肯睡午覺 ¦ Will keinen Mittagsschlaf ¦ Recusa a soneca ¦ Menolak tidur siang ¦ Rechaza la siesta ¦ Refuse la sieste ¦ Не хочет спать днём
+잠들기까지 오래 걸린다 ¦ Takes long to fall asleep ¦ 寝つくまで時間がかかる ¦ 很久才睡著 ¦ Braucht lange zum Einschlafen ¦ Demora para dormir ¦ Lama untuk tertidur ¦ Tarda en dormirse ¦ Met longtemps à s'endormir ¦ Долго засыпает
+코를 곤다 ¦ Snores ¦ いびきをかく ¦ 會打呼 ¦ Schnarcht ¦ Ronca ¦ Mendengkur ¦ Ronca ¦ Ronfle ¦ Храпит
+변이 묽다 / 설사를 한다 ¦ Loose stools / diarrhea ¦ 便がゆるい / 下痢 ¦ 大便稀 / 拉肚子 ¦ Dünner Stuhl / Durchfall ¦ Fezes moles / diarreia ¦ BAB encer / diare ¦ Heces blandas / diarrea ¦ Selles molles / diarrhée ¦ Жидкий стул / понос
+며칠째 변을 안 본다 ¦ No bowel movement for days ¦ 何日も便が出ない ¦ 好幾天沒大便 ¦ Seit Tagen kein Stuhlgang ¦ Dias sem evacuar ¦ Beberapa hari tidak BAB ¦ Lleva días sin hacer caca ¦ Pas de selles depuis des jours ¦ Несколько дней нет стула
+소변을 적게 본다 ¦ Pees less than usual ¦ おしっこが少ない ¦ 尿量變少 ¦ Pinkelt wenig ¦ Faz pouco xixi ¦ Jarang BAK ¦ Hace poco pis ¦ Fait peu pipi ¦ Мало мочится
+소변 색이 진하다 ¦ Dark urine ¦ おしっこの色が濃い ¦ 尿液顏色深 ¦ Dunkler Urin ¦ Urina escura ¦ Urine berwarna pekat ¦ Orina oscura ¦ Urine foncée ¦ Тёмная моча
+변 색이 평소와 다르다 ¦ Unusual stool color ¦ 便の色がいつもと違う ¦ 大便顏色和平常不同 ¦ Stuhlfarbe ungewöhnlich ¦ Cor das fezes diferente ¦ Warna BAB tidak biasa ¦ Color de heces distinto ¦ Couleur des selles inhabituelle ¦ Необычный цвет стула
+젖(분유)을 잘 안 먹는다 ¦ Not feeding well (breast/formula) ¦ 母乳(ミルク)をあまり飲まない ¦ 不太喝奶 (母奶/配方奶) ¦ Trinkt schlecht (Brust/Flasche) ¦ Não mama bem (peito/fórmula) ¦ Kurang mau menyusu (ASI/susu formula) ¦ No toma bien (pecho/biberón) ¦ Boit mal (sein/biberon) ¦ Плохо ест (грудь/смесь)
+먹다가 자주 뱉는다 ¦ Often spits up while eating ¦ 飲んでいる途中でよく吐き出す ¦ 吃到一半常吐出來 ¦ Spuckt beim Essen oft aus ¦ Cospe muito ao comer ¦ Sering memuntahkan saat makan ¦ Escupe a menudo al comer ¦ Recrache souvent en mangeant ¦ Часто срыгивает во время еды
+이유식을 거부한다 ¦ Refuses solid food ¦ 離乳食を嫌がる ¦ 拒吃副食品 ¦ Verweigert Beikost ¦ Recusa papinha ¦ Menolak MPASI ¦ Rechaza la papilla ¦ Refuse les purées ¦ Отказывается от прикорма
+평소보다 적게 먹는다 ¦ Eats less than usual ¦ いつもより食べる量が少ない ¦ 吃得比平常少 ¦ Isst weniger als sonst ¦ Come menos que o normal ¦ Makan lebih sedikit dari biasa ¦ Come menos que de costumbre ¦ Mange moins que d'habitude ¦ Ест меньше обычного
+발진이 생겼다 ¦ Has a rash ¦ 発疹が出た ¦ 出疹子 ¦ Hat Ausschlag ¦ Tem manchas na pele ¦ Muncul ruam ¦ Le salió un sarpullido ¦ A une éruption ¦ Появилась сыпь
+피부가 건조하다 ¦ Dry skin ¦ 肌が乾燥している ¦ 皮膚乾燥 ¦ Trockene Haut ¦ Pele seca ¦ Kulit kering ¦ Piel seca ¦ Peau sèche ¦ Сухая кожа
+기저귀 발진이 있다 ¦ Diaper rash ¦ おむつかぶれがある ¦ 有尿布疹 ¦ Windelausschlag ¦ Assadura de fralda ¦ Ruam popok ¦ Dermatitis del pañal ¦ Érythème fessier ¦ Опрелости от подгузника
+몸에 설명되지 않는 멍이 있다 ¦ Unexplained bruises ¦ 原因のわからないあざがある ¦ 身上有原因不明的瘀青 ¦ Unerklärliche blaue Flecken ¦ Hematomas sem explicação ¦ Memar tanpa sebab jelas ¦ Moretones sin explicación ¦ Bleus inexpliqués ¦ Синяки без причины
+평소보다 많이 보챈다 ¦ Fussier than usual ¦ いつもよりぐずる ¦ 比平常愛哭鬧 ¦ Quengeliger als sonst ¦ Mais manhoso que o normal ¦ Lebih rewel dari biasa ¦ Más inquieto de lo normal ¦ Plus grognon que d'habitude ¦ Капризничает больше обычного
+잘 웃지 않는다 ¦ Rarely smiles ¦ あまり笑わない ¦ 不太笑 ¦ Lächelt kaum ¦ Quase não sorri ¦ Jarang tersenyum ¦ Casi no sonríe ¦ Sourit peu ¦ Редко улыбается
+안아줘도 잘 안 그친다 ¦ Hard to soothe even when held ¦ 抱っこしても泣きやまない ¦ 抱著也哄不停 ¦ Beruhigt sich auch auf dem Arm kaum ¦ Não se acalma nem no colo ¦ Sulit ditenangkan meski digendong ¦ No se calma ni en brazos ¦ Difficile à calmer même dans les bras ¦ Трудно успокоить даже на руках
+평소 좋아하던 것에 흥미를 잃었다 ¦ Lost interest in favorite things ¦ 好きだったことに興味を失った ¦ 對原本喜歡的東西失去興趣 ¦ Verliert Interesse an Lieblingsdingen ¦ Perdeu interesse no que gostava ¦ Kehilangan minat pada hal favorit ¦ Perdió interés en lo que le gustaba ¦ Perd l'intérêt pour ce qu'il aimait ¦ Потерял интерес к любимому
+낯가림이 갑자기 심해졌다 ¦ Suddenly more wary of strangers ¦ 急に人見知りがひどくなった ¦ 突然變得很怕生 ¦ Plötzlich stark fremdelnd ¦ De repente estranha muito as pessoas ¦ Tiba-tiba sangat takut orang asing ¦ De repente extraña mucho a desconocidos ¦ Peur soudaine des inconnus ¦ Вдруг сильно боится чужих
+눈맞춤을 잘 안 한다 ¦ Avoids eye contact ¦ 目が合いにくい ¦ 不太跟人眼神接觸 ¦ Vermeidet Blickkontakt ¦ Evita contato visual ¦ Jarang kontak mata ¦ Evita el contacto visual ¦ Évite le regard ¦ Избегает зрительного контакта
+소화·복부 ¦ Digestion & tummy ¦ 消化・お腹 ¦ 消化・腹部 ¦ Verdauung & Bauch ¦ Digestão e barriga ¦ Pencernaan & perut ¦ Digestión y barriga ¦ Digestion et ventre ¦ Пищеварение и живот
+근골격 ¦ Muscles & joints ¦ 筋肉・骨格 ¦ 肌肉骨骼 ¦ Muskeln & Gelenke ¦ Músculos e articulações ¦ Otot & sendi ¦ Músculos y articulaciones ¦ Muscles et articulations ¦ Мышцы и суставы
+피로·컨디션 ¦ Fatigue & energy ¦ 疲れ・体調 ¦ 疲勞・狀態 ¦ Müdigkeit & Energie ¦ Cansaço e disposição ¦ Lelah & kondisi ¦ Cansancio y energía ¦ Fatigue et forme ¦ Усталость и самочувствие
+기분·정서 ¦ Mood ¦ 気分・情緒 ¦ 心情・情緒 ¦ Stimmung ¦ Humor ¦ Suasana hati ¦ Ánimo ¦ Humeur ¦ Настроение
+학교·또래관계 ¦ School & friends ¦ 学校・友だち ¦ 學校・同儕 ¦ Schule & Freunde ¦ Escola e amigos ¦ Sekolah & teman ¦ Colegio y amigos ¦ École et amis ¦ Школа и друзья
+마음 상태 ¦ State of mind ¦ 心の状態 ¦ 心理狀態 ¦ Gemütszustand ¦ Estado emocional ¦ Kondisi hati ¦ Estado de ánimo ¦ État d'esprit ¦ Душевное состояние
+배가 아프다 ¦ Stomachache ¦ お腹が痛い ¦ 肚子痛 ¦ Bauchschmerzen ¦ Dor de barriga ¦ Sakit perut ¦ Dolor de barriga ¦ Mal au ventre ¦ Болит живот
+속이 쓰리다 ¦ Heartburn ¦ 胸やけがする ¦ 胃灼熱 ¦ Sodbrennen ¦ Azia ¦ Perut perih ¦ Acidez ¦ Brûlures d'estomac ¦ Изжога
+체한 느낌이다 ¦ Feels like indigestion ¦ 胃もたれする ¦ 感覺消化不良 ¦ Völlegefühl ¦ Sensação de má digestão ¦ Terasa begah ¦ Sensación de empacho ¦ Sensation de lourdeur ¦ Тяжесть в желудке
+딸꾹질이 자주 나온다 ¦ Frequent hiccups ¦ しゃっくりがよく出る ¦ 常打嗝 ¦ Häufiger Schluckauf ¦ Soluço frequente ¦ Sering cegukan ¦ Hipo frecuente ¦ Hoquet fréquent ¦ Частая икота
+구역질이 난다 ¦ Nausea ¦ 吐き気がする ¦ 想吐 ¦ Übelkeit ¦ Enjoo ¦ Mual ¦ Náuseas ¦ Nausées ¦ Тошнота
+등이 아프다 ¦ Back pain ¦ 背中が痛い ¦ 背痛 ¦ Rückenschmerzen ¦ Dor nas costas ¦ Punggung sakit ¦ Dolor de espalda ¦ Mal au dos ¦ Болит спина
+손목이 아프다 ¦ Wrist pain ¦ 手首が痛い ¦ 手腕痛 ¦ Handgelenkschmerzen ¦ Dor no pulso ¦ Pergelangan tangan sakit ¦ Dolor de muñeca ¦ Mal au poignet ¦ Болит запястье
+무릎이 아프다 ¦ Knee pain ¦ 膝が痛い ¦ 膝蓋痛 ¦ Knieschmerzen ¦ Dor no joelho ¦ Lutut sakit ¦ Dolor de rodilla ¦ Mal au genou ¦ Болит колено
+목이 뻐근하다 ¦ Stiff neck ¦ 首がこる ¦ 脖子僵硬 ¦ Steifer Nacken ¦ Pescoço duro ¦ Leher kaku ¦ Cuello rígido ¦ Nuque raide ¦ Затёк шея
+어깨가 결린다 ¦ Stiff shoulders ¦ 肩がこる ¦ 肩膀痠痛 ¦ Verspannte Schultern ¦ Ombros tensos ¦ Bahu pegal ¦ Hombros tensos ¦ Épaules raides ¦ Скованность в плечах
+너무 피곤하다 ¦ Very tired ¦ とても疲れている ¦ 非常疲累 ¦ Sehr müde ¦ Muito cansado ¦ Sangat lelah ¦ Muy cansado ¦ Très fatigué ¦ Сильная усталость
+하품이 자주 나온다 ¦ Yawns a lot ¦ あくびがよく出る ¦ 常打哈欠 ¦ Gähnt oft ¦ Boceja muito ¦ Sering menguap ¦ Bosteza mucho ¦ Bâille souvent ¦ Часто зевает
+집중이 잘 안 된다 ¦ Hard to concentrate ¦ 集中できない ¦ 很難專心 ¦ Kann sich schlecht konzentrieren ¦ Dificuldade de concentração ¦ Sulit konsentrasi ¦ Le cuesta concentrarse ¦ Du mal à se concentrer ¦ Трудно сосредоточиться
+자고 일어나도 개운하지 않다 ¦ Not refreshed after sleep ¦ 寝ても疲れが取れない ¦ 睡醒還是很累 ¦ Nach dem Schlaf nicht erholt ¦ Acorda cansado ¦ Bangun tidur tidak segar ¦ Se despierta sin descansar ¦ Pas reposé au réveil ¦ Не высыпается
+이유 없이 기분이 가라앉는다 ¦ Feeling down for no reason ¦ 理由もなく気分が沈む ¦ 莫名心情低落 ¦ Grundlos niedergeschlagen ¦ Desanimado sem motivo ¦ Murung tanpa alasan ¦ Decaído sin motivo ¦ Moral en baisse sans raison ¦ Плохое настроение без причины
+짜증이 자주 난다 ¦ Often irritable ¦ よくイライラする ¦ 常常煩躁 ¦ Oft gereizt ¦ Irritado com frequência ¦ Sering kesal ¦ Se irrita a menudo ¦ Souvent irritable ¦ Часто раздражается
+의욕이 없다 ¦ No motivation ¦ やる気が出ない ¦ 提不起勁 ¦ Keine Motivation ¦ Sem ânimo ¦ Tidak bersemangat ¦ Sin ganas ¦ Pas de motivation ¦ Нет мотивации
+감정 기복이 심하다 ¦ Big mood swings ¦ 気分の浮き沈みが激しい ¦ 情緒起伏大 ¦ Starke Stimmungsschwankungen ¦ Muita oscilação de humor ¦ Emosi naik turun ¦ Cambios de humor fuertes ¦ Sautes d'humeur ¦ Резкие перепады настроения
+학교 가기 싫다 ¦ Doesn't want to go to school ¦ 学校に行きたくない ¦ 不想去上學 ¦ Will nicht zur Schule ¦ Não quer ir à escola ¦ Tidak mau sekolah ¦ No quiere ir al colegio ¦ Ne veut pas aller à l'école ¦ Не хочет в школу
+혼자만 밥을 먹고 싶다 ¦ Wants to eat alone ¦ ひとりでご飯を食べたい ¦ 想一個人吃飯 ¦ Will allein essen ¦ Quer comer sozinho ¦ Ingin makan sendirian ¦ Quiere comer solo ¦ Veut manger seul ¦ Хочет есть один
+친구들이 갑자기 싫어진다 ¦ Suddenly dislikes friends ¦ 急に友だちが嫌になる ¦ 突然討厭朋友 ¦ Mag Freunde plötzlich nicht mehr ¦ De repente não gosta dos amigos ¦ Tiba-tiba tidak suka teman ¦ De repente no soporta a sus amigos ¦ N'aime soudain plus ses amis ¦ Вдруг разлюбил друзей
+쉬는 시간에 혼자 있고 싶다 ¦ Wants to be alone at break time ¦ 休み時間にひとりでいたい ¦ 下課時想一個人待著 ¦ Will in der Pause allein sein ¦ Quer ficar sozinho no recreio ¦ Ingin sendiri saat istirahat ¦ Quiere estar solo en el recreo ¦ Veut être seul à la récré ¦ Хочет быть один на перемене
+입맛이 없다 ¦ No appetite ¦ 食欲がない ¦ 沒胃口 ¦ Kein Appetit ¦ Sem apetite ¦ Tidak nafsu makan ¦ Sin apetito ¦ Pas d'appétit ¦ Нет аппетита
+잠을 잘 못 잔다 ¦ Can't sleep well ¦ よく眠れない ¦ 睡不好 ¦ Schläft schlecht ¦ Dorme mal ¦ Sulit tidur ¦ Duerme mal ¦ Dort mal ¦ Плохо спит
+혼자 감당하기 힘든 날이다 ¦ A day too hard to handle alone ¦ ひとりで抱えきれない日だ ¦ 今天一個人撐不住 ¦ Ein Tag, der allein zu schwer ist ¦ Um dia difícil demais para enfrentar sozinho ¦ Hari yang terlalu berat dihadapi sendiri ¦ Un día demasiado duro para llevarlo solo ¦ Une journée trop dure à porter seul ¦ День, с которым тяжело справиться одному
+소화기 ¦ Digestion ¦ 消化器 ¦ 消化系統 ¦ Verdauung ¦ Digestão ¦ Pencernaan ¦ Digestión ¦ Digestion ¦ Пищеварение
+피부·모발 ¦ Skin & hair ¦ 皮膚・髪 ¦ 皮膚・頭髮 ¦ Haut & Haare ¦ Pele e cabelo ¦ Kulit & rambut ¦ Piel y cabello ¦ Peau et cheveux ¦ Кожа и волосы
+피로·수면 ¦ Fatigue & sleep ¦ 疲れ・睡眠 ¦ 疲勞・睡眠 ¦ Müdigkeit & Schlaf ¦ Cansaço e sono ¦ Lelah & tidur ¦ Cansancio y sueño ¦ Fatigue et sommeil ¦ Усталость и сон
+불안·스트레스 ¦ Anxiety & stress ¦ 不安・ストレス ¦ 焦慮・壓力 ¦ Angst & Stress ¦ Ansiedade e estresse ¦ Cemas & stres ¦ Ansiedad y estrés ¦ Anxiété et stress ¦ Тревога и стресс
+소화가 안 된다 ¦ Indigestion ¦ 消化が悪い ¦ 消化不良 ¦ Verdauungsprobleme ¦ Má digestão ¦ Pencernaan terganggu ¦ Mala digestión ¦ Mauvaise digestion ¦ Плохое пищеварение
+변비·설사가 있다 ¦ Constipation or diarrhea ¦ 便秘・下痢がある ¦ 便祕或拉肚子 ¦ Verstopfung oder Durchfall ¦ Prisão de ventre ou diarreia ¦ Sembelit atau diare ¦ Estreñimiento o diarrea ¦ Constipation ou diarrhée ¦ Запор или понос
+목·어깨가 결린다 ¦ Stiff neck & shoulders ¦ 首・肩がこる ¦ 肩頸痠痛 ¦ Nacken & Schultern verspannt ¦ Pescoço e ombros tensos ¦ Leher & bahu pegal ¦ Cuello y hombros tensos ¦ Nuque et épaules raides ¦ Скованность шеи и плеч
+허리가 아프다 ¦ Lower back pain ¦ 腰が痛い ¦ 腰痛 ¦ Kreuzschmerzen ¦ Dor lombar ¦ Pinggang sakit ¦ Dolor lumbar ¦ Mal aux reins ¦ Болит поясница
+머리카락이 평소보다 많이 빠진다 ¦ Losing more hair than usual ¦ 髪がいつもより多く抜ける ¦ 掉髮比平常多 ¦ Mehr Haarausfall als sonst ¦ Caindo mais cabelo que o normal ¦ Rambut rontok lebih banyak ¦ Se cae más pelo de lo normal ¦ Perte de cheveux plus forte ¦ Выпадает больше волос
+머리결이 가늘어진(얇아진) 것 같다 ¦ Hair seems thinner ¦ 髪が細くなった気がする ¦ 髮絲好像變細了 ¦ Haare wirken dünner ¦ Fios parecem mais finos ¦ Rambut terasa menipis ¦ El pelo parece más fino ¦ Cheveux plus fins ¦ Волосы стали тоньше
+머리카락이 푸석푸석해졌다 ¦ Hair feels dry and brittle ¦ 髪がパサパサになった ¦ 頭髮變得乾燥毛躁 ¦ Haare trocken & spröde ¦ Cabelo ressecado ¦ Rambut kering & kusam ¦ Pelo seco y quebradizo ¦ Cheveux secs et cassants ¦ Волосы сухие и ломкие
+정수리·이마 라인이 넓어진 것 같다 ¦ Crown or hairline seems wider ¦ 頭頂・生え際が広がった気がする ¦ 頭頂或髮際線好像變寬了 ¦ Scheitel/Haaransatz wirkt breiter ¦ Topo ou entradas parecem maiores ¦ Ubun-ubun/garis rambut melebar ¦ Coronilla o entradas más amplias ¦ Sommet ou front dégarni ¦ Макушка или линия лба шире
+원형으로 머리카락이 빠지는 부위가 있다 ¦ Round patches of hair loss ¦ 円形に髪が抜けた部分がある ¦ 有圓形掉髮的地方 ¦ Kreisrunder Haarausfall ¦ Falhas redondas no cabelo ¦ Ada kebotakan berbentuk bulat ¦ Calvas redondas ¦ Plaques rondes sans cheveux ¦ Круглые участки облысения
+두피가 가렵거나 각질이 많아졌다 ¦ Itchy or flaky scalp ¦ 頭皮がかゆい・フケが増えた ¦ 頭皮癢或頭皮屑變多 ¦ Juckende oder schuppige Kopfhaut ¦ Couro cabeludo coçando ou com caspa ¦ Kulit kepala gatal/berketombe ¦ Cuero cabelludo con picor o caspa ¦ Cuir chevelu qui gratte ou pellicules ¦ Зуд или перхоть
+낮에 졸음이 쏟아진다 ¦ Very sleepy in the daytime ¦ 昼間に強い眠気がくる ¦ 白天非常想睡 ¦ Tagsüber sehr schläfrig ¦ Muito sono durante o dia ¦ Sangat mengantuk di siang hari ¦ Mucho sueño de día ¦ Très somnolent la journée ¦ Сильная сонливость днём
+매사에 의욕이 없다 ¦ No motivation for anything ¦ 何事にもやる気が出ない ¦ 做什麼都提不起勁 ¦ Zu nichts Lust ¦ Sem vontade de nada ¦ Tidak bersemangat untuk apa pun ¦ Sin ganas de nada ¦ Envie de rien ¦ Ничего не хочется
+짜증·예민함이 늘었다 ¦ More irritable and sensitive ¦ イライラ・敏感さが増えた ¦ 變得煩躁、敏感 ¦ Gereizter & empfindlicher ¦ Mais irritado e sensível ¦ Lebih mudah kesal & sensitif ¦ Más irritable y sensible ¦ Plus irritable et sensible ¦ Стал раздражительнее
+눈물이 잦아졌다 ¦ Crying more often ¦ 涙もろくなった ¦ 常常想哭 ¦ Weint öfter ¦ Chorando mais vezes ¦ Lebih sering menangis ¦ Llora más a menudo ¦ Pleure plus souvent ¦ Чаще плачет
+걱정이 머리에서 떠나지 않는다 ¦ Can't stop worrying ¦ 心配が頭から離れない ¦ 擔心的事一直揮之不去 ¦ Sorgen lassen nicht los ¦ Não para de se preocupar ¦ Terus khawatir ¦ No puede dejar de preocuparse ¦ Inquiétudes permanentes ¦ Не отпускает тревога
+심장이 두근거리고 불안하다 ¦ Heart racing and anxious ¦ 動悸がして不安だ ¦ 心悸又不安 ¦ Herzklopfen & Unruhe ¦ Coração acelerado e ansiedade ¦ Jantung berdebar & cemas ¦ Palpitaciones y ansiedad ¦ Cœur qui s'emballe, anxiété ¦ Сердцебиение и тревога
+잠들기 전 생각이 많아진다 ¦ Racing thoughts before sleep ¦ 寝る前に考えごとが増える ¦ 睡前想很多 ¦ Gedankenkarussell vor dem Schlafen ¦ Muitos pensamentos antes de dormir ¦ Banyak pikiran sebelum tidur ¦ Muchos pensamientos antes de dormir ¦ Pensées qui tournent avant de dormir ¦ Много мыслей перед сном
+출근·업무가 유독 버겁게 느껴진다 ¦ Work feels especially overwhelming ¦ 出勤・仕事がやけに重く感じる ¦ 上班、工作特別吃力 ¦ Arbeit fühlt sich besonders schwer an ¦ Trabalho parece pesado demais ¦ Pekerjaan terasa sangat berat ¦ El trabajo se siente especialmente pesado ¦ Le travail semble particulièrement lourd ¦ Работа даётся особенно тяжело
+혼자 있고 싶은 날이 잦다 ¦ Often want to be alone ¦ ひとりでいたい日が多い ¦ 常常想一個人待著 ¦ Will oft allein sein ¦ Quer ficar sozinho com frequência ¦ Sering ingin sendiri ¦ A menudo quiere estar solo ¦ Envie fréquente d'être seul ¦ Часто хочется побыть одному
+삶이 무의미하게 느껴지는 날이다 ¦ Life feels meaningless today ¦ 生きる意味が感じられない日だ ¦ 今天覺得人生沒有意義 ¦ Das Leben fühlt sich heute sinnlos an ¦ A vida parece sem sentido hoje ¦ Hari ini hidup terasa tak bermakna ¦ Hoy la vida parece no tener sentido ¦ La vie semble vide de sens aujourd'hui ¦ Сегодня жизнь кажется бессмысленной
