@@ -1,0 +1,74 @@
+밤중 깸 ¦ Night waking ¦ 夜泣き ¦ 夜醒 ¦ Nachts wach ¦ Acorda à noite ¦ Bangun malam ¦ Despertares ¦ Réveils ¦ Ночные пробуждения
+밤 경기 ¦ Night startles ¦ 夜驚き ¦ 夜驚 ¦ Nachtschreck ¦ Sustos à noite ¦ Kaget malam ¦ Sobresaltos ¦ Sursauts ¦ Вздрагивания
+낮잠 거부 ¦ No naps ¦ 昼寝拒否 ¦ 拒睡午覺 ¦ Kein Mittagsschlaf ¦ Sem soneca ¦ Tolak tidur siang ¦ Sin siesta ¦ Pas de sieste ¦ Без дневного сна
+늦게 잠듦 ¦ Slow to sleep ¦ 寝つき悪い ¦ 難入睡 ¦ Spät eingeschlafen ¦ Demora a dormir ¦ Susah tidur ¦ Tarda en dormir ¦ Endormi tard ¦ Долго засыпает
+코골이 ¦ Snoring ¦ いびき ¦ 打呼 ¦ Schnarchen ¦ Ronco ¦ Mendengkur ¦ Ronquido ¦ Ronflement ¦ Храп
+설사 ¦ Diarrhea ¦ 下痢 ¦ 腹瀉 ¦ Durchfall ¦ Diarreia ¦ Diare ¦ Diarrea ¦ Diarrhée ¦ Понос
+변비 ¦ Constipation ¦ 便秘 ¦ 便祕 ¦ Verstopfung ¦ Prisão de ventre ¦ Sembelit ¦ Estreñimiento ¦ Constipation ¦ Запор
+소변 적음 ¦ Little urine ¦ 尿が少ない ¦ 尿少 ¦ Wenig Urin ¦ Pouco xixi ¦ Sedikit BAK ¦ Poca orina ¦ Peu d'urine ¦ Мало мочи
+소변 진함 ¦ Dark urine ¦ 尿が濃い ¦ 尿色深 ¦ Dunkler Urin ¦ Urina escura ¦ Urine pekat ¦ Orina oscura ¦ Urine foncée ¦ Тёмная моча
+변 색 변화 ¦ Stool color ¦ 便の色 ¦ 便色異常 ¦ Stuhlfarbe ¦ Cor das fezes ¦ Warna BAB ¦ Color heces ¦ Couleur selles ¦ Цвет стула
+수유 거부 ¦ Feeding refusal ¦ 授乳拒否 ¦ 拒喝奶 ¦ Trinkt schlecht ¦ Recusa mamar ¦ Tolak menyusu ¦ Rechaza tomas ¦ Refuse de boire ¦ Отказ от еды
+자주 뱉음 ¦ Spitting up ¦ よく吐く ¦ 常吐出 ¦ Spuckt aus ¦ Cospe ¦ Sering muntah ¦ Escupe ¦ Recrache ¦ Срыгивания
+이유식 거부 ¦ No solids ¦ 離乳食拒否 ¦ 拒副食品 ¦ Keine Beikost ¦ Recusa papinha ¦ Tolak MPASI ¦ Rechaza papilla ¦ Refuse purées ¦ Отказ от прикорма
+덜 먹음 ¦ Eating less ¦ 食べる量減 ¦ 吃得少 ¦ Isst weniger ¦ Come menos ¦ Makan sedikit ¦ Come menos ¦ Mange moins ¦ Ест меньше
+발진 ¦ Rash ¦ 発疹 ¦ 疹子 ¦ Ausschlag ¦ Manchas ¦ Ruam ¦ Sarpullido ¦ Éruption ¦ Сыпь
+피부 건조 ¦ Dry skin ¦ 肌の乾燥 ¦ 皮膚乾 ¦ Trockene Haut ¦ Pele seca ¦ Kulit kering ¦ Piel seca ¦ Peau sèche ¦ Сухая кожа
+기저귀 발진 ¦ Diaper rash ¦ おむつかぶれ ¦ 尿布疹 ¦ Windelausschlag ¦ Assadura ¦ Ruam popok ¦ Pañal irritado ¦ Érythème ¦ Опрелости
+원인 모를 멍 ¦ Unexplained bruise ¦ 原因不明のあざ ¦ 不明瘀青 ¦ Unklarer Fleck ¦ Hematoma ¦ Memar ¦ Moretón ¦ Bleu inexpliqué ¦ Синяк
+보챔 ¦ Fussy ¦ ぐずり ¦ 哭鬧 ¦ Quengelig ¦ Manha ¦ Rewel ¦ Inquieto ¦ Grognon ¦ Капризы
+웃음 줄어듦 ¦ Fewer smiles ¦ 笑顔減少 ¦ 少笑 ¦ Lächelt wenig ¦ Sorri menos ¦ Jarang senyum ¦ Sonríe poco ¦ Sourit peu ¦ Мало улыбается
+달래기 어려움 ¦ Hard to soothe ¦ 泣きやまない ¦ 難安撫 ¦ Schwer zu beruhigen ¦ Difícil acalmar ¦ Sulit ditenangkan ¦ Difícil calmar ¦ Dur à calmer ¦ Трудно успокоить
+흥미 저하 ¦ Less interest ¦ 興味低下 ¦ 興趣降低 ¦ Weniger Interesse ¦ Menos interesse ¦ Minat turun ¦ Menos interés ¦ Moins d'intérêt ¦ Меньше интереса
+낯가림 심함 ¦ Stranger anxiety ¦ 人見知り ¦ 怕生 ¦ Fremdeln ¦ Estranhamento ¦ Takut orang asing ¦ Extraña gente ¦ Peur des inconnus ¦ Боится чужих
+눈맞춤 적음 ¦ Little eye contact ¦ 目が合わない ¦ 少眼神接觸 ¦ Wenig Blickkontakt ¦ Pouco contato visual ¦ Jarang kontak mata ¦ Poco contacto visual ¦ Peu de regard ¦ Мало зрит. контакта
+복통 ¦ Stomachache ¦ 腹痛 ¦ 肚子痛 ¦ Bauchweh ¦ Dor de barriga ¦ Sakit perut ¦ Dolor de barriga ¦ Mal au ventre ¦ Боль в животе
+속쓰림 ¦ Heartburn ¦ 胸やけ ¦ 胃灼熱 ¦ Sodbrennen ¦ Azia ¦ Perut perih ¦ Acidez ¦ Brûlures ¦ Изжога
+체기 ¦ Indigestion ¦ 胃もたれ ¦ 消化不良 ¦ Völlegefühl ¦ Má digestão ¦ Begah ¦ Empacho ¦ Lourdeur ¦ Тяжесть
+딸꾹질 ¦ Hiccups ¦ しゃっくり ¦ 打嗝 ¦ Schluckauf ¦ Soluço ¦ Cegukan ¦ Hipo ¦ Hoquet ¦ Икота
+구역질 ¦ Nausea ¦ 吐き気 ¦ 想吐 ¦ Übelkeit ¦ Enjoo ¦ Mual ¦ Náuseas ¦ Nausées ¦ Тошнота
+소화불량 ¦ Indigestion ¦ 消化不良 ¦ 消化不良 ¦ Verdauung ¦ Má digestão ¦ Gangguan cerna ¦ Mala digestión ¦ Digestion ¦ Пищеварение
+변비·설사 ¦ Bowel trouble ¦ 便秘・下痢 ¦ 便祕・腹瀉 ¦ Verstopfung/Durchfall ¦ Intestino ¦ Sembelit/diare ¦ Estreñ./diarrea ¦ Transit ¦ Запор/понос
+등 통증 ¦ Back pain ¦ 背中の痛み ¦ 背痛 ¦ Rücken ¦ Costas ¦ Sakit punggung ¦ Espalda ¦ Dos ¦ Спина
+손목 통증 ¦ Wrist pain ¦ 手首の痛み ¦ 手腕痛 ¦ Handgelenk ¦ Pulso ¦ Pergelangan ¦ Muñeca ¦ Poignet ¦ Запястье
+무릎 통증 ¦ Knee pain ¦ 膝の痛み ¦ 膝蓋痛 ¦ Knie ¦ Joelho ¦ Lutut ¦ Rodilla ¦ Genou ¦ Колено
+목 뻐근 ¦ Stiff neck ¦ 首のこり ¦ 脖子僵 ¦ Nacken steif ¦ Pescoço duro ¦ Leher kaku ¦ Cuello rígido ¦ Nuque raide ¦ Шея
+어깨 결림 ¦ Stiff shoulders ¦ 肩こり ¦ 肩膀痠 ¦ Schultern ¦ Ombros ¦ Bahu pegal ¦ Hombros ¦ Épaules ¦ Плечи
+목·어깨 결림 ¦ Neck & shoulders ¦ 首・肩こり ¦ 肩頸痠 ¦ Nacken/Schultern ¦ Pescoço/ombros ¦ Leher/bahu ¦ Cuello/hombros ¦ Nuque/épaules ¦ Шея/плечи
+허리 통증 ¦ Lower back ¦ 腰痛 ¦ 腰痛 ¦ Kreuz ¦ Lombar ¦ Pinggang ¦ Lumbar ¦ Lombaires ¦ Поясница
+피곤함 ¦ Tired ¦ 疲れ ¦ 疲累 ¦ Müde ¦ Cansaço ¦ Lelah ¦ Cansancio ¦ Fatigue ¦ Усталость
+잦은 하품 ¦ Yawning ¦ あくび ¦ 常打哈欠 ¦ Gähnen ¦ Bocejos ¦ Menguap ¦ Bostezos ¦ Bâillements ¦ Зевота
+집중 안 됨 ¦ Can't focus ¦ 集中できない ¦ 難專心 ¦ Unkonzentriert ¦ Sem foco ¦ Sulit fokus ¦ Sin concentración ¦ Concentration ¦ Рассеянность
+개운치 않음 ¦ Unrested ¦ 疲れが残る ¦ 睡不飽 ¦ Nicht erholt ¦ Acorda cansado ¦ Tidak segar ¦ Sin descanso ¦ Pas reposé ¦ Не выспался
+잠 못 잠 ¦ Poor sleep ¦ 不眠 ¦ 睡不好 ¦ Schlecht geschlafen ¦ Dormiu mal ¦ Kurang tidur ¦ Duerme mal ¦ Mal dormi ¦ Плохой сон
+낮 졸음 ¦ Daytime sleepiness ¦ 昼の眠気 ¦ 白天想睡 ¦ Tagesmüdigkeit ¦ Sono de dia ¦ Ngantuk siang ¦ Sueño de día ¦ Somnolence ¦ Сонливость
+기분 저하 ¦ Low mood ¦ 気分の落ち込み ¦ 心情低落 ¦ Niedergeschlagen ¦ Desânimo ¦ Murung ¦ Decaído ¦ Moral bas ¦ Подавленность
+잦은 짜증 ¦ Irritable ¦ イライラ ¦ 常煩躁 ¦ Gereizt ¦ Irritação ¦ Mudah kesal ¦ Irritable ¦ Irritable ¦ Раздражение
+의욕 없음 ¦ No motivation ¦ 無気力 ¦ 沒動力 ¦ Lustlos ¦ Sem ânimo ¦ Tak semangat ¦ Sin ganas ¦ Démotivé ¦ Апатия
+감정 기복 ¦ Mood swings ¦ 気分の波 ¦ 情緒起伏 ¦ Stimmungsschwankungen ¦ Oscilação de humor ¦ Emosi naik turun ¦ Altibajos ¦ Sautes d'humeur ¦ Перепады настроения
+예민해짐 ¦ Sensitive ¦ 敏感 ¦ 變敏感 ¦ Empfindlich ¦ Sensível ¦ Sensitif ¦ Sensible ¦ Sensible ¦ Чувствительность
+잦은 눈물 ¦ Tearful ¦ 涙もろい ¦ 常流淚 ¦ Weinerlich ¦ Choro ¦ Sering menangis ¦ Llanto ¦ Larmes ¦ Слёзы
+등교 싫음 ¦ School refusal ¦ 登校拒否 ¦ 不想上學 ¦ Schulunlust ¦ Não quer escola ¦ Enggan sekolah ¦ No quiere cole ¦ Refus d'école ¦ Не хочет в школу
+혼밥 원함 ¦ Eats alone ¦ ひとりご飯 ¦ 想獨自吃飯 ¦ Isst allein ¦ Come sozinho ¦ Makan sendiri ¦ Come solo ¦ Mange seul ¦ Ест один
+친구 싫어짐 ¦ Avoids friends ¦ 友だちが嫌 ¦ 討厭朋友 ¦ Meidet Freunde ¦ Evita amigos ¦ Hindari teman ¦ Evita amigos ¦ Évite ses amis ¦ Избегает друзей
+혼자 있고픔 ¦ Wants solitude ¦ ひとりでいたい ¦ 想獨處 ¦ Will allein sein ¦ Quer ficar só ¦ Ingin sendiri ¦ Quiere estar solo ¦ Veut être seul ¦ Хочет быть один
+입맛 없음 ¦ No appetite ¦ 食欲なし ¦ 沒胃口 ¦ Kein Appetit ¦ Sem apetite ¦ Tak nafsu makan ¦ Sin apetito ¦ Pas d'appétit ¦ Нет аппетита
+힘든 날 ¦ Hard day ¦ つらい日 ¦ 難熬的一天 ¦ Schwerer Tag ¦ Dia difícil ¦ Hari berat ¦ Día duro ¦ Jour difficile ¦ Тяжёлый день
+머리 빠짐 ¦ Hair loss ¦ 抜け毛 ¦ 掉髮 ¦ Haarausfall ¦ Queda de cabelo ¦ Rambut rontok ¦ Caída de pelo ¦ Chute ¦ Выпадение волос
+모발 가늘어짐 ¦ Thinning hair ¦ 髪が細い ¦ 髮變細 ¦ Dünnes Haar ¦ Fios finos ¦ Rambut tipis ¦ Pelo fino ¦ Cheveux fins ¦ Тонкие волосы
+모발 푸석 ¦ Dry hair ¦ 髪パサつき ¦ 頭髮毛躁 ¦ Sprödes Haar ¦ Cabelo seco ¦ Rambut kering ¦ Pelo seco ¦ Cheveux secs ¦ Сухие волосы
+정수리·이마 ¦ Crown/hairline ¦ 頭頂・生え際 ¦ 頭頂・髮際 ¦ Scheitel/Ansatz ¦ Topo/entradas ¦ Ubun/dahi ¦ Coronilla/entradas ¦ Sommet/front ¦ Макушка/лоб
+원형 탈모 ¦ Patchy hair loss ¦ 円形脱毛 ¦ 圓形禿 ¦ Kreisrunder Ausfall ¦ Alopecia areata ¦ Botak bulat ¦ Alopecia areata ¦ Pelade ¦ Очаговое облысение
+두피 가려움 ¦ Itchy scalp ¦ 頭皮のかゆみ ¦ 頭皮癢 ¦ Kopfhaut juckt ¦ Coceira no couro ¦ Kulit kepala gatal ¦ Picor cuero cab. ¦ Cuir chevelu ¦ Зуд кожи головы
+걱정 많음 ¦ Worrying ¦ 心配ごと ¦ 擔心多 ¦ Sorgen ¦ Preocupação ¦ Khawatir ¦ Preocupación ¦ Inquiétude ¦ Тревожность
+두근거림 ¦ Palpitations ¦ 動悸 ¦ 心悸 ¦ Herzklopfen ¦ Palpitação ¦ Berdebar ¦ Palpitaciones ¦ Palpitations ¦ Сердцебиение
+잠 전 생각 ¦ Bedtime thoughts ¦ 寝る前の考えごと ¦ 睡前多想 ¦ Grübeln ¦ Pensamentos à noite ¦ Banyak pikiran ¦ Pensamientos ¦ Ruminations ¦ Мысли перед сном
+업무 버거움 ¦ Work overload ¦ 仕事がつらい ¦ 工作吃力 ¦ Arbeit zu viel ¦ Trabalho pesado ¦ Kerja berat ¦ Trabajo pesado ¦ Travail pesant ¦ Тяжело на работе
+소아청소년과 ¦ Pediatrics ¦ 小児科 ¦ 小兒科 ¦ Kinderarzt ¦ Pediatria ¦ Dokter anak ¦ Pediatría ¦ Pédiatre ¦ Педиатр
+정형외과 ¦ Orthopedics ¦ 整形外科 ¦ 骨科 ¦ Orthopädie ¦ Ortopedia ¦ Ortopedi ¦ Traumatología ¦ Orthopédie ¦ Ортопед
+소아청소년 정신건강의학과 ¦ Child & adolescent psychiatry ¦ 児童精神科 ¦ 兒童青少年精神科 ¦ Kinder- und Jugendpsychiatrie ¦ Psiquiatria infantil ¦ Psikiatri anak & remaja ¦ Psiquiatría infantil ¦ Pédopsychiatrie ¦ Детский психиатр
+청소년상담복지센터 ¦ Youth counseling center ¦ 青少年相談センター ¦ 青少年諮商中心 ¦ Jugendberatungsstelle ¦ Centro de apoio a jovens ¦ Pusat konseling remaja ¦ Centro de orientación juvenil ¦ Centre d'écoute jeunesse ¦ Центр помощи подросткам
+내과 ¦ Internal medicine ¦ 内科 ¦ 內科 ¦ Innere Medizin ¦ Clínica geral ¦ Penyakit dalam ¦ Medicina interna ¦ Médecine générale ¦ Терапевт
+피부과 ¦ Dermatology ¦ 皮膚科 ¦ 皮膚科 ¦ Hautarzt ¦ Dermatologia ¦ Dokter kulit ¦ Dermatología ¦ Dermatologue ¦ Дерматолог
+가정의학과 ¦ Family medicine ¦ 家庭医 ¦ 家醫科 ¦ Hausarzt ¦ Médico de família ¦ Dokter keluarga ¦ Medicina familiar ¦ Médecin traitant ¦ Семейный врач
+정신건강의학과 ¦ Psychiatry ¦ 精神科 ¦ 身心科 ¦ Psychiatrie ¦ Psiquiatria ¦ Psikiatri ¦ Psiquiatría ¦ Psychiatre ¦ Психиатр

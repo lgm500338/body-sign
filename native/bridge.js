@@ -33,7 +33,7 @@
     fetch(href).then(function (r) { return r.text(); }).then(function (text) {
       return P.Filesystem.writeFile({ path: name, data: text, directory: "CACHE", encoding: "utf8" });
     }).then(function (res) {
-      return P.Share.share({ title: name, files: [res.uri], dialogTitle: "백업 파일 저장할 곳 고르기" });
+      return P.Share.share({ title: name, files: [res.uri], dialogTitle: window.I18N ? I18N.tr("백업 파일 저장할 곳 고르기") : "백업 파일 저장할 곳 고르기" });
     }).catch(function () {});
   };
 })();

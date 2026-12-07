@@ -21,4 +21,5 @@ body{padding-top:calc(24px + max(env(safe-area-inset-top,0px),var(--safe-area-in
 </head>`);
 fs.writeFileSync(path.join(out, 'index.html'), html);
 fs.copyFileSync(path.join(__dirname, 'bridge.js'), path.join(out, 'bridge.js'));
+['i18n.js', 'i18n-dict.js'].forEach(f => fs.copyFileSync(path.join(src, f), path.join(out, f)));
 console.log('copied web files to native/www');
