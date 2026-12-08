@@ -14,7 +14,8 @@ swap('백업 파일을 저장했어요. 다운로드 폴더를 확인해주세�
 swap('[["checklist","오늘"],["history","통계"],["sharing","공유"]]', '[["checklist","오늘"],["history","통계"]]');
 // 상태바·내비게이션 바에 가리지 않게 여백을 줘요. bridge.js는 앱 코드보다 먼저 불러요.
 swap('</head>', `<style>
-body{padding-top:calc(24px + max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px)));padding-bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px)))}
+body{padding-top:calc(24px + max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px)));padding-bottom:calc(24px + var(--adh,0px) + max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px)))}
+.photo-viewer{padding-bottom:calc(16px + var(--adh,0px) + env(safe-area-inset-bottom,0px))}
 @media print{body{padding:0}}
 </style>
 <script src="bridge.js"></script>

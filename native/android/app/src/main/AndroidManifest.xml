@@ -20,6 +20,9 @@
             </intent-filter>
         </activity>
 
+        <!-- 애드몹 앱 ID (애드몹 → 앱 → 바디시그널 → 앱 설정) -->
+        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-8091759783636411~1723515201" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -39,4 +42,5 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
 </manifest>
