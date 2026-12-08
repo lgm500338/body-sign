@@ -3,6 +3,8 @@
 // - 백업 파일 저장: 공유 창을 열어 드라이브·카카오톡 등에 저장
 // - 백업 코드 복사: 앱 클립보드 사용
 // - 인쇄/PDF: 안드로이드 인쇄 화면(“PDF로 저장” 포함)
+// - 광고: 화면 맨 아래 작은 배너 하나만 (전면·보상형 광고 없음).
+//   건강 기록 앱이라 맞춤 광고를 끄고(npa) 일반 광고만 받아요. 기록 내용은 광고에 전혀 쓰이지 않아요.
 (function () {
   var C = window.Capacitor;
   if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;
@@ -36,4 +38,14 @@
       return P.Share.share({ title: name, files: [res.uri], dialogTitle: window.I18N ? I18N.tr("백업 파일 저장할 곳 고르기") : "백업 파일 저장할 곳 고르기" });
     }).catch(function () {});
   };
+
+  // 하단 배너 광고
+  var BANNER_ID = "ADMOB_BANNER_ID"; // 애드몹 → 앱 → 바디시그널 → 광고 단위 → 배너
+  var A = P.AdMob;
+  if (A) A.initialize({}).then(function () {
+    A.addListener("bannerAdSizeChanged", function (sz) {
+      document.documentElement.style.setProperty("--adh", ((sz && sz.height) || 0) + "px");
+    });
+    return A.showBanner({ adId: BANNER_ID, adSize: "ADAPTIVE_BANNER", position: "BOTTOM_CENTER", margin: 0, npa: true });
+  }).catch(function () {});
 })();
