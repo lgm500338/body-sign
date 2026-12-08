@@ -40,7 +40,7 @@
   };
 
   // 하단 배너 광고
-  var BANNER_ID = "ADMOB_BANNER_ID"; // 애드몹 → 앱 → 바디시그널 → 광고 단위 → 배너
+  var BANNER_ID = "ca-app-pub-8091759783636411/6705534096"; // 애드몹 → 앱 → 바디시그널 → 광고 단위 → 배너
   var A = P.AdMob;
   if (A) A.initialize({}).then(function () {
     A.addListener("bannerAdSizeChanged", function (sz) {
