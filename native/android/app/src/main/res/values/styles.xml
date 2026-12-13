@@ -16,10 +16,10 @@
     </style>
 
 
-    <!-- 앱을 켤 때 잠깐 보이는 시작 화면 (아이콘 + 앱 배경색). 보이는 시간은 capacitor.config.json의 SplashScreen.launchShowDuration -->
+    <!-- 앱을 켤 때 시작 화면: 검정 배경 + 가운데 작은 로고(80dp). 웹 쪽 로딩 화면(native/splash-loader.html)이 같은 자리에 로고와 5칸 로딩바를 그린 뒤 이 화면을 닫아요 -->
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/splash_background</item>
-        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_logo</item>
         <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
         <item name="android:windowBackground">@color/splash_background</item>
     </style>
