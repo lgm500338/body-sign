@@ -3,5 +3,16 @@
   "appName": "바디시그널",
   "webDir": "www",
   "backgroundColor": "#F5F5F4",
-  "android": { "backgroundColor": "#F5F5F4" }
+  "android": {
+    "backgroundColor": "#F5F5F4"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 700,
+      "launchAutoHide": true,
+      "launchFadeOutDuration": 200,
+      "backgroundColor": "#F5F5F4",
+      "showSpinner": false
+    }
+  }
 }

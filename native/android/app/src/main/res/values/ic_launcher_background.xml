@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="ic_launcher_background">#FFFFFF</color>
+    <!-- 시작 화면 배경색 = 앱 화면 배경색 (흰 화면 깜빡임 방지) -->
+    <color name="splash_background">#F5F5F4</color>
 </resources>
