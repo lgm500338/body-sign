@@ -19,3 +19,11 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# 오류 보고서에서 몇 번째 줄인지 알 수 있게 줄 번호는 남겨요
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
+# 웹 화면(index.html)과 앱이 주고받는 통로는 이름을 바꾸지 않아요
+-keepclassmembers class * {
+    @android.webkit.JavascriptInterface <methods>;
+}
