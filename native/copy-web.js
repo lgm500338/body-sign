@@ -20,7 +20,11 @@ body{padding-top:calc(24px + max(env(safe-area-inset-top,0px),var(--safe-area-in
 </style>
 <script src="bridge.js"></script>
 </head>`);
+// 앱 시작 로딩 화면(검정 배경 + 작은 로고 + 5칸 로딩바)을 <body> 바로 뒤에 넣어요. 안드로이드 앱에서만 보여요.
+if (!/<body[^>]*>/.test(html)) throw new Error('index.html에서 <body>를 찾지 못함');
+html = html.replace(/<body[^>]*>/, m => m + '\n' + fs.readFileSync(path.join(__dirname, 'splash-loader.html'), 'utf8'));
 fs.writeFileSync(path.join(out, 'index.html'), html);
+fs.copyFileSync(path.join(__dirname, 'splash-logo.png'), path.join(out, 'splash-logo.png'));
 fs.copyFileSync(path.join(__dirname, 'bridge.js'), path.join(out, 'bridge.js'));
 ['i18n.js', 'i18n-dict.js'].forEach(f => fs.copyFileSync(path.join(src, f), path.join(out, f)));
 console.log('copied web files to native/www');
