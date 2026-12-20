@@ -1,4 +1,4 @@
-<!-- 앱 시작 로딩 화면: 검정 배경 + 작은 로고 + 5칸 로딩바 (copy-web.js가 앱에만 넣어요, 웹사이트엔 없음) -->
+<!-- 앱 시작 로딩 화면: 검정 배경 + 작은 로고 + 5칸 로딩바 (copy-web.js가 앱에만 넣어요, 웹사이트엔 없음). 아이폰 시작 화면(LaunchScreen.storyboard)도 같은 검정 배경·같은 자리 80pt 로고 -->
 <div id="app-loader" aria-hidden="true"><img src="splash-logo.png" alt=""><div class="bar"><i></i><i></i><i></i><i></i><i></i></div></div>
 <style>
 #app-loader{position:fixed;inset:0;z-index:2147483647;background:#000;transition:opacity .2s ease}
@@ -10,11 +10,12 @@
 <script>
 (function(){
   var L=document.getElementById('app-loader'),S=L.querySelectorAll('i'),k=0,started=0,C=window.Capacitor;
-  // 안드로이드 앱에서만 보여요 (아이폰·웹은 바로 지움)
-  if(!(C&&C.getPlatform&&C.getPlatform()==='android')){L.remove();return;}
+  // 안드로이드·아이폰 앱에서만 보여요 (웹은 바로 지움)
+  var plat=C&&C.getPlatform&&C.getPlatform();
+  if(plat!=='android'&&plat!=='ios'){L.remove();return;}
   function start(){
     if(started)return;started=1;
-    // 로딩 화면이 그려진 뒤 안드로이드 시작 화면(같은 검정 배경·같은 자리 로고)을 바로 닫아요
+    // 로딩 화면이 그려진 뒤 앱 시작 화면(같은 검정 배경·같은 자리 로고)을 바로 닫아요
     requestAnimationFrame(function(){requestAnimationFrame(function(){
       try{var P=C.Plugins;if(P&&P.SplashScreen)P.SplashScreen.hide({fadeOutDuration:0});}catch(e){}
       var t=setInterval(function(){
