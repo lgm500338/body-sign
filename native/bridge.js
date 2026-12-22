@@ -1,4 +1,6 @@
-// 구글 플레이 앱(Capacitor) 전용 연결. 웹(body-sign.vercel.app)에서는 아무것도 안 해요.
+// 구글 플레이·앱스토어 앱(Capacitor) 전용 연결. 웹(body-sign.vercel.app)에서는 아무것도 안 해요.
+// 아이폰(앱스토어): 광고 없음(애드몹 플러그인 자체를 아이폰 앱에 안 넣어요 — capacitor.config.json ios.includePlugins),
+//   인쇄/PDF 버튼은 숨겨요(아이폰 앱 화면에서는 window.print가 동작하지 않아서, 안 되는 버튼을 보여 주지 않으려고).
 // - 뒤로가기 버튼: 사진 크게 보기를 닫거나 화면의 ‹ 버튼을 누른 것처럼, 첫 화면이면 앱 종료
 // - 백업 파일 저장: 공유 창을 열어 드라이브·카카오톡 등에 저장
 // - 백업 코드 복사: 앱 클립보드 사용
@@ -9,6 +11,16 @@
   var C = window.Capacitor;
   if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;
   var P = C.Plugins;
+  var IOS = C.getPlatform && C.getPlatform() === "ios";
+
+  if (IOS) {
+    // 노치·홈 바 여백(env(safe-area-inset-*))이 계산되도록
+    var vp = document.querySelector('meta[name="viewport"]');
+    if (vp && !/viewport-fit/.test(vp.content)) vp.content += ", viewport-fit=cover";
+    var st = document.createElement("style");
+    st.textContent = "#btn-print{display:none!important}";
+    document.head.appendChild(st);
+  }
 
   // 뒤로가기
   if (P.App) P.App.addListener("backButton", function () {
@@ -41,7 +53,7 @@
 
   // 하단 배너 광고
   var BANNER_ID = "ca-app-pub-8091759783636411/6705534096"; // 애드몹 → 앱 → 바디시그널 → 광고 단위 → 배너
-  var A = P.AdMob;
+  var A = IOS ? null : P.AdMob;
   if (A) A.initialize({}).then(function () {
     A.addListener("bannerAdSizeChanged", function (sz) {
       document.documentElement.style.setProperty("--adh", ((sz && sz.height) || 0) + "px");
